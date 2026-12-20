@@ -36,6 +36,13 @@ for d in .antigem/memory roblox-shorts-blender; do
     rsync -a --ignore-existing --no-links --no-devices --no-specials "$dir/data/$d/" "/root/$d/"
 done
 ln -sf /root/.local/bin/muse /usr/local/bin/muse
-systemctl enable --now antigem-bridge.service
-systemctl restart antigem-bot vpsops-monitor vpsops-panel
+if [[ -f /root/.config/ast-supervisord.conf ]]; then
+    bash sandbox/options.sh
+    supervisorctl -c /root/.config/ast-supervisord.conf reread
+    supervisorctl -c /root/.config/ast-supervisord.conf update
+    supervisorctl -c /root/.config/ast-supervisord.conf restart bot monitor
+else
+    systemctl enable --now antigem-bridge.service
+    systemctl restart antigem-bot vpsops-monitor vpsops-panel
+fi
 echo 'Copied without deleting or replacing project files. Pair the new VPS in AntiGem and log in to Muse. Existing sessions were not transferred.'

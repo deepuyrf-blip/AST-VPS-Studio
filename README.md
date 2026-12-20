@@ -25,8 +25,10 @@ This mode uses Supervisor for the desktop, Telegram bot, dashboard/tunnel,
 alerts, usage reporting and proxies. After an Altare restart, run
 `ast sandbox-start`; use `ast doctor` to see process status. No need to expose
 the local VNC/CDP ports in Altare Network. The systemd-specific health and
-cleanup jobs, automatic account switching, Muse public services and automated
-migration activation are not available in this mode. Run updates outside renders.
+cleanup jobs and Muse public services are not available in this mode.
+Render monitoring runs under Supervisor. Set account labels with `ast configure`
+to enable quota switching. `ast import` enables the local bridge and hub after
+importing the vendor binaries. Run updates outside renders.
 
 Log in as root on the new VPS. Review `install.sh` before running it. This private repo needs GitHub login. With `gh` already authenticated:
 

@@ -24,7 +24,10 @@ fi
 export DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=l
 apt-get update -qq
 manager=systemd
-if [[ ${1:-} == --sandbox ]]; then manager=supervisor; fi
+if [[ ${1:-} == --sandbox ]]; then
+    manager=supervisor
+    apt-get install -y --no-install-recommends tigervnc-scraping-server tigervnc-tools
+fi
 apt-get install -y --no-install-recommends curl ca-certificates git rsync unzip python3-venv python3-pip ffmpeg fonts-noto-core fonts-liberation openbox x11vnc xvfb x11-utils x11-xserver-utils dbus-x11 websockify libasound2t64 "$manager" iproute2 procps openssh-client xauth
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
@@ -84,6 +87,7 @@ if [[ ${1:-} == --ci ]]; then
 fi
 if [[ ${1:-} == --sandbox ]]; then
     install -m600 sandbox/supervisord.conf /root/.config/ast-supervisord.conf
+    bash sandbox/options.sh
     install -m755 sandbox/chrome /usr/local/bin/ast-chrome
     install -m700 sandbox/usage /usr/local/bin/ast-usage
     ast sandbox-start

@@ -23,6 +23,10 @@ if sandbox:
     units.update(display=('Display','display'),novnc=('noVNC','novnc'),panel=('Panel','panel'),tunnel=('Tunnel','tunnel'))
     units['vnc']=('VNC','vnc')
     units['limits']=('Usage report job','usage')
+    units.update(monitor=('Render monitor','monitor'),desktop=('Desktop','desktop'),ram=('RAM',None),disk=('Disk',None))
+    if os.path.isfile('/root/.config/ast-enabled/quota.ini'):units['switch']=('Quota monitor','quota')
+    if os.path.isfile('/root/.config/ast-enabled/bridge.ini'):
+        units.update(bridge=('Bridge','bridge'),hub=('AntiGem Hub',None))
 def supervisor(*args):
     return run('supervisorctl','-c',config,*args,timeout=12)
 def run(*args,timeout=6):
@@ -42,7 +46,7 @@ def check(k):
     u=units[k][1]
     try:
         detail=''
-        if sandbox:
+        if sandbox and u:
             status=supervisor('status',u).stdout.split()
             if status[1:2]!=['RUNNING']:return False,' '.join(status[1:2]) or 'Supervisor unavailable'
             if k=='novnc':http(6080,'/vnc.html')
@@ -50,6 +54,7 @@ def check(k):
             if k=='tunnel':http(19941,'/ready')
             if k=='display' and run('xdpyinfo','-display',':1').returncode:return False,'X11 unavailable'
             if k=='limits' and not os.path.exists('/root/.cache/oc-limit.txt'):return False,'report missing'
+            if k=='switch' and time.time()-os.stat('/root/.local/state/vpsops/quota-ok').st_mtime>180:return False,'job stale'
         if k in ('ssh','vnc'):
             port,head=(22,b'SSH-') if k=='ssh' else (5900,b'RFB ')
             with socket.create_connection(('127.0.0.1',port),timeout=7 if sandbox else 3) as s:
@@ -69,6 +74,14 @@ def check(k):
         if k=='web':http(8090,'/')
         if k=='limits' and time.time()-os.stat('/root/.cache/oc-limit.txt').st_mtime>180:
             return False,'data stale'
+        if sandbox and k=='ram':
+            with open('/sys/fs/cgroup/memory.max') as f:limit=f.read().strip()
+            if limit=='max':return True,'no cgroup limit'
+            with open('/sys/fs/cgroup/memory.current') as f:used=int(f.read())
+            return used<int(limit)*.95,f'{used/2**20:.0f} / {int(limit)/2**20:.0f} MiB'
+        if sandbox and k=='disk':
+            d=shutil.disk_usage('/')
+            return d.free>2**30,f'{d.free/2**30:.1f} GiB free (filesystem, not Altare quota)'
         if sandbox:return True,detail
         if k in ('switch','limits'):
             if ctl(u.replace('.timer','.service'),'is-failed').returncode==0:return False,'last job failed'
@@ -134,7 +147,10 @@ def panel(bot,chat,key='refresh'):
             note=units[key][0]+': '+fix(key)
         with ThreadPoolExecutor(6) as pool:results=list(pool.map(check,units))
         lines=['<b>Altare · Supervisor</b>' if sandbox else '<b>VPS · Local health checks</b>',html.escape(note)]
-        if sandbox:lines.append('SSH: Altare managed · Muse aur auto-switch is mode mein disabled')
+        if sandbox:
+            lines.append('SSH: Altare managed · Muse connector unavailable')
+            if 'switch' not in units:lines.append('Quota switch: disabled · ast configure')
+            if 'bridge' not in units:lines.append('Bridge + Hub: import pending')
         buttons=[]
         for k,(ok,detail) in zip(units,results):
             name,u=units[k]

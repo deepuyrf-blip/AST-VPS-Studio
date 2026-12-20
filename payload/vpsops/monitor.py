@@ -161,7 +161,7 @@ def health():
     tests={
        'HTTPS tunnel':ready,
        'Control panel':lambda:requests.get('http://127.0.0.1:18940/live',timeout=3).status_code==200,
-       'Telegram bot':lambda:tgadmin.ctl('antigem-bot','is-active').returncode==0,
+       'Telegram bot':lambda:tgadmin.check('bot')[0] if tgadmin.sandbox else tgadmin.ctl('antigem-bot','is-active').returncode==0,
        'OpenCode':lambda:subprocess.run(['/root/.opencode/bin/opencode','api','get','/api/info'],capture_output=True,timeout=7).returncode==0}
     for key,fn in tests.items():
         try:rows[key]=[bool(fn()),'']
@@ -207,6 +207,7 @@ def tick(bot):
     save(STATE/'live.json',dict(ts=time.time(),checks=rows,gpu=tabs,render=renders))
     # Only re-start known inactive support services. Never restart a live UI/browser or run notebook cells.
     for k,u in [('Telegram bot','antigem-bot'),('Control panel','vpsops-panel'),('HTTPS tunnel','vpsops-tunnel'),('Approval / CAPTCHA','video-alert.service'),('Usage dashboard','oc-board.timer'),('Quota monitor','oc-quota.timer')]:
+        if tgadmin.sandbox:break
         if faults.get(k,0) not in (2,6,15):continue
         if k=='Bridge' and 'API 200' in rows[k][1]:continue
         if tgadmin.ctl(u,'is-active').stdout.strip() in ('inactive','failed'):
