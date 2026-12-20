@@ -1,0 +1,3 @@
+Surface textures for the blocky look, resized to 512 px. Colour maps are grey so a part's own colour tints them; *_n.jpg are the normal maps.
+
+rock, slate, ground, mud, leafygrass, glacier (+ _n): Roblox's own terrain materials (Modern set), from github.com/MaximumADHD/Roblox-Materials (no licence file there), turned grey and resized to 512 px so a part's colour tints them.

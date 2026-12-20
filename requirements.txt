@@ -1,0 +1,9 @@
+aiohttp>=3.12,<4
+requests>=2.32,<3
+websocket-client>=1.8,<2
+cryptography>=44
+playwright>=1.48,<2
+faster-whisper==1.2.1
+huggingface-hub>=0.28,<1
+numpy<3
+Pillow>=10

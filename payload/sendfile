@@ -1,0 +1,12 @@
+#!/bin/bash
+# sendfile <path> [name]
+# Copies the file into /root/agent-outbox. The Telegram bot picks it up within 15 s
+# and delivers it to the user. Use this for every finished deliverable.
+set -eu
+SRC="${1:?usage: sendfile <path> [name]}"
+[ -f "$SRC" ] || { echo "no such file: $SRC"; exit 1; }
+NAME="${2:-$(basename "$SRC")}"
+DEST="/root/agent-outbox/$(basename "$NAME")"
+cp -f "$SRC" "$DEST"
+chmod 600 "$DEST"
+echo "queued for Telegram: $DEST ($(du -h "$DEST" | cut -f1))"

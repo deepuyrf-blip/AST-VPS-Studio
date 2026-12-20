@@ -1,0 +1,12 @@
+[Unit]
+Description=AST Telegram bot
+After=network-online.target
+[Service]
+WorkingDirectory=/root
+Environment=XDG_RUNTIME_DIR=/run/user/0
+ExecStart=/root/ops-env/bin/python /root/tgbot.py
+Restart=always
+RestartSec=8
+UMask=0077
+[Install]
+WantedBy=multi-user.target

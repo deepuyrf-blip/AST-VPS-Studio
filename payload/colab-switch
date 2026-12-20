@@ -1,0 +1,20 @@
+#!/root/ops-env/bin/python
+import sys, time, urllib.parse
+from playwright.sync_api import sync_playwright
+target = sys.argv[1] if len(sys.argv)>1 else sys.exit("Usage: colab-switch GOOGLE_EMAIL")
+url = "https://accounts.google.com/AccountChooser?Email=" + urllib.parse.quote(target) + "&continue=" + urllib.parse.quote("https://colab.research.google.com/", safe="")
+with sync_playwright() as p:
+    b = p.chromium.connect_over_cdp("http://127.0.0.1:9222")
+    ctx = b.contexts[0]
+    pg = ctx.new_page()
+    pg.goto(url, wait_until="domcontentloaded", timeout=60000)
+    print("chooser:", target, flush=True)
+    time.sleep(6)
+    short = target.split("@")[0]
+    for t in [target, short, "Continue"]:
+        try:
+            pg.get_by_text(t, exact=False).first.click(timeout=5000); print("clicked:", t, flush=True); break
+        except Exception: pass
+    time.sleep(8)
+    print("url:", pg.url, flush=True)
+    print("OK" if "colab" in pg.url else "VNC me karo", flush=True)

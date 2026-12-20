@@ -1,0 +1,10 @@
+{
+  "id": "cherry",
+  "name": "Cherry campus jacket",
+  "tags": "studio5 original casual sports",
+  "hair": "custom",
+  "files": {
+    "shirt": "shirt.webp",
+    "pants": "pants.webp"
+  }
+}

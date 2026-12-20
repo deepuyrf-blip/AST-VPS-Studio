@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.env*
+*.key
+*.pass
+*.token
+*.sqlite*
+*.db
+*.log
+ast-studio.json
+**/novnc-web/po/
+**/novnc-web/.github/

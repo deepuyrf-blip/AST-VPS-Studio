@@ -1,0 +1,260 @@
+{
+ "credit": "Narrow Animation Face Pack, made for the owner by a friend (used with permission)",
+ "faces": {
+  "neutral": [
+   "eyes-Normal.png",
+   "mouth-Normal.png",
+   null
+  ],
+  "smile": [
+   "eyes-Happy.png",
+   "mouth-Happy.png",
+   null
+  ],
+  "smirk": [
+   "eyes-RaisedEyebrow.png",
+   "mouth-smirk.png",
+   null
+  ],
+  "frown": [
+   "eyes-Grumpy.png",
+   "mouth-Sad.png",
+   null
+  ],
+  "sad": [
+   "eyes-sadsquint.png",
+   "mouth-Sad.png",
+   null
+  ],
+  "angry": [
+   "eyes-AngryEyes.png",
+   "mouth-angryteeth.png",
+   null
+  ],
+  "determined": [
+   "eyes-focusedsquint.png",
+   "mouth-Normal.png",
+   null
+  ],
+  "oh": [
+   "eyes-Normal.png",
+   "mouth-Oooh.png",
+   null
+  ],
+  "talk": [
+   "eyes-Normal.png",
+   "mouth-a.png",
+   null
+  ],
+  "scream": [
+   "eyes-Scared.png",
+   "mouth-yell.png",
+   null
+  ],
+  "shout": [
+   "eyes-AngryEyesBEST.png",
+   "mouth-yellteeth.png",
+   null
+  ],
+  "scared": [
+   "eyes-Scared.png",
+   "mouth-Oooh.png",
+   null
+  ],
+  "freezing": [
+   "eyes-ScaredSquint.png",
+   "mouth-teeth.png",
+   null
+  ],
+  "cry": [
+   "eyes-sadsquint.png",
+   "mouth-yellingsad.png",
+   "decal-TearDrops.png"
+  ],
+  "glasses": [
+   "eyes-Normal.png",
+   "mouth-Normal.png",
+   null
+  ],
+  "happy": [
+   "eyes-Happy.png",
+   "mouth-HappyOpened.png",
+   null
+  ],
+  "sleep": [
+   "eyes-ClosedEyes.png",
+   "mouth-Normal.png",
+   null
+  ],
+  "grin": [
+   "eyes-Excited.png",
+   "mouth-happyteethmouth.png",
+   null
+  ],
+  "cute": [
+   "eyes-Cute1.png",
+   "mouth-cutemouth.png",
+   "decal-Blush.png"
+  ],
+  "wink": [
+   "eyes-wink_left.png",
+   "mouth-smirk.png",
+   null
+  ],
+  "love": [
+   "eyes-Cute2.png",
+   "mouth-kiss.png",
+   "decal-Blush.png"
+  ],
+  "cool": [
+   "eyes-nonchalant.png",
+   "mouth-smirk.png",
+   null
+  ],
+  "worried": [
+   "eyes-concerned.png",
+   "mouth-SadHalf.png",
+   null
+  ],
+  "teeth": [
+   "eyes-Grumpy.png",
+   "mouth-teeth.png",
+   null
+  ],
+  "dizzy": [
+   "eyes-crazy.png",
+   "mouth-derp.png",
+   null
+  ],
+  "epic": [
+   "eyes-Excited.png",
+   "mouth-yellhappyteeth.png",
+   null
+  ],
+  "laugh": [
+   "eyes-DefaultHappyFaceEyes.png",
+   "mouth-happyyellingteeth.png",
+   null
+  ],
+  "squint": [
+   "eyes-Squint.png",
+   "mouth-Normal.png",
+   null
+  ],
+  "bored": [
+   "eyes-Tired.png",
+   "mouth-neutral.png",
+   null
+  ],
+  "cat": [
+   "eyes-Happy.png",
+   "mouth-cutermouth.png",
+   null
+  ],
+  "tongue": [
+   "eyes-Happy.png",
+   "mouth-derp.png",
+   null
+  ],
+  "stare": [
+   "eyes-blockysideeye.png",
+   "mouth-Normal.png",
+   null
+  ],
+  "star": [
+   "eyes-Excited.png",
+   "mouth-HappyOpened.png",
+   null
+  ],
+  "spiral": [
+   "eyes-crazy.png",
+   "mouth-confusedmouth.png",
+   null
+  ],
+  "fang": [
+   "eyes-evil.png",
+   "mouth-agressivef.png",
+   null
+  ],
+  "lash": [
+   "eyes-Cute2.png",
+   "mouth-cutermouth.png",
+   null
+  ],
+  "buck": [
+   "eyes-Excited.png",
+   "mouth-teethmouth.png",
+   null
+  ],
+  "shy": [
+   "eyes-peek.png",
+   "mouth-cutermouthsad.png",
+   "decal-Blush.png"
+  ],
+  "sharp": [
+   "eyes-AngrySquint.png",
+   "mouth-angryteeth.png",
+   null
+  ],
+  "fangs": [
+   "eyes-evil.png",
+   "mouth-agressivef.png",
+   null
+  ],
+  "xd": [
+   "eyes-ClosedEyes.png",
+   "mouth-happyyelling.png",
+   null
+  ],
+  "shock": [
+   "eyes-Scared.png",
+   "mouth-Oooh.png",
+   null
+  ],
+  "sweat": [
+   "eyes-stressed.png",
+   "mouth-SadHalf.png",
+   "decal-TearDrop.png"
+  ],
+  "tear": [
+   "eyes-sadsquint.png",
+   "mouth-Sad.png",
+   "decal-TearDrop.png"
+  ],
+  "shine": [
+   "eyes-Cute1.png",
+   "mouth-happycloser.png",
+   null
+  ],
+  "mad": [
+   "eyes-AngryEyes.png",
+   "mouth-angryteeth.png",
+   null
+  ],
+  "blank": [
+   "eyes-Normal.png",
+   null,
+   null
+  ]
+ },
+ "talk": {
+  "neutral": [
+   "mouth-s.png",
+   "mouth-a.png",
+   "mouth-eeeeeeee.png",
+   "mouth-o.png"
+  ],
+  "happy": [
+   "mouth-happys.png",
+   "mouth-happya.png",
+   "mouth-happye.png",
+   "mouth-oh.png"
+  ],
+  "sad": [
+   "mouth-sadclosed.png",
+   "mouth-sade.png",
+   "mouth-sadeeeeeeee.png",
+   "mouth-oh.png"
+  ]
+ }
+}

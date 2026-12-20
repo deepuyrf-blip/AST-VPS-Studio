@@ -1,0 +1,13 @@
+[Unit]
+Description=Studio health checks and Telegram alerts
+After=network-online.target vpsops-panel.service
+[Service]
+WorkingDirectory=/root
+ExecStart=/root/ops-env/bin/python -m vpsops.monitor
+Restart=always
+RestartSec=6
+UMask=0077
+Environment=XDG_RUNTIME_DIR=/run/user/0
+NoNewPrivileges=yes
+[Install]
+WantedBy=multi-user.target

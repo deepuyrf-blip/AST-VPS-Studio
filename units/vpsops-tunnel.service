@@ -1,0 +1,11 @@
+[Unit]
+Description=Private mobile panel HTTPS transport
+After=network-online.target
+[Service]
+ExecStart=/root/ops-env/bin/python /root/vpsops/tunnel.py
+Restart=always
+RestartSec=30
+UMask=0077
+NoNewPrivileges=yes
+[Install]
+WantedBy=multi-user.target

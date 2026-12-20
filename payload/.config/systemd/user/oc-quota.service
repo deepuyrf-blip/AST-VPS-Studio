@@ -1,0 +1,7 @@
+[Unit]
+Description=Check OpenCode OpenAI usage
+[Service]
+Type=oneshot
+ExecStart=/root/ops-env/bin/python /root/.local/bin/oc-quota.py
+TimeoutStartSec=120
+UMask=0077

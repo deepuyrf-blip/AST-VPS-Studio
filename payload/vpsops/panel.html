@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Studio · Control</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d141d;color:#f3f6fc;font:15px/1.5 system-ui}main{max-width:1020px;margin:auto;padding:24px 16px 65px}header,.row,nav{display:flex;flex-wrap:wrap;gap:9px;justify-content:space-between;align-items:center}h1{font-size:29px;letter-spacing:-1px;margin:0}h2{font-size:18px;margin:0 0 12px}small,p,pre{color:#b6c5d8}pre{font:14px/1.6 system-ui;white-space:pre-wrap;margin:0}nav{justify-content:flex-start;margin:18px 0}a,button,input{font:inherit;color:inherit;text-decoration:none;cursor:pointer;border-radius:10px;padding:10px 13px;border:1px solid #37465e;background:#223147}a,.ok{color:#69e5c1}.bad{color:#ffa594}#grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,355px),1fr));gap:14px}section{min-width:0;background:#141f2d;border:1px solid #2c394b;border-radius:16px;padding:17px;overflow-wrap:anywhere}#work{grid-column:1/-1}.row{padding:7px 0;border-top:1px solid #273548;font-size:14px}progress{display:block;width:100%;accent-color:#44d5aa;height:13px}p{margin:6px 0 12px}input{width:100%;margin:7px 0}button{margin:3px 0}#notice:not(:empty){padding:9px;background:#382a20;border-radius:7px;margin:12px 0}summary{cursor:pointer;padding:10px 0}#time{font-size:13px}#cards>div{margin:14px 0}#cards>div:last-child p{margin-bottom:0}
+</style><main>
+<header><h1>Studio control</h1><span id="time">Connecting…</span></header>
+<nav><a href="/vnc.html?autoconnect=true&resize=scale">Open noVNC ↗</a><button data-job="admin">Repair via Telegram</button><button id="refresh">Refresh</button><button data-job="logout">Log out</button></nav>
+<div id="notice" role="status"></div><div id="grid">
+<section id="work"><h2>Render progress</h2><div id="cards"></div></section>
+<section><h2>Colab runtimes</h2><div id="gpus"></div><small>Open tabs only · Future GPU quota unknown</small></section>
+<section><h2>Storage</h2><p id="clean"></p><p id="backup"></p>
+<div hidden id="setup"><button data-job="clean">Safe cleanup</button>
+</div></section>
+<section><h2>VPS health</h2><div id="checks"></div></section>
+<section><h2>OpenAI usage</h2><pre id="usage"></pre></section></div></main>
+<script>
+const $=id=>document.getElementById(id),stamp=t=>new Date(t*1000).toLocaleString('en-IN',{timeZone:'Asia/Kolkata'})+' IST';
+function add(parent,tag,text,cls=''){const e=document.createElement(tag);e.className=cls;e.textContent=text;parent.append(e);return e}
+async function refresh(){try{
+ const r=await fetch('/data');if(!r.ok)throw Error();const {live:l,usage,backup:b,clean:c,owner,connected}=await r.json();
+ $('time').textContent=l.ts?stamp(l.ts):'Waiting for checks';
+ if(!l.ts||Date.now()/1000-l.ts>100){$('time').textContent='STALE · '+$('time').textContent;$('time').className='bad'}else $('time').className='ok';
+ $('usage').textContent=usage;$('setup').hidden=!owner;
+ $('backup').textContent=b.saved?`Local snapshot · ${stamp(b.saved)} · ${b.files} files · ${(b.bytes/1048576).toFixed(1)} MB`:'No local snapshot';
+ $('clean').textContent=c.time?`Cleanup: ${c.reason} · ${c.count} removed · ${stamp(c.time)}`:'Cleanup pending';
+ $('checks').replaceChildren();for(const [name,[ok,detail]] of Object.entries(l.checks||{})){const row=add($('checks'),'div',name,'row');add(row,'span',(ok?'OK':'ERROR')+' '+detail,ok?'ok':'bad')}
+ $('gpus').replaceChildren();(l.gpu||[]).forEach((g,i)=>add($('gpus'),'p',`Tab ${i+1} · ${g.type} ${g.model||''} ${g.running?'· Running':''} ${g.ram?'· RAM '+g.ram:''}`));
+ if(!l.gpu?.length)add($('gpus'),'p',l.gpu?'No open Colab tabs':'CDP unavailable');
+ $('cards').replaceChildren();add($('cards'),'small','Workflow: '+(l.render?.stage||'Unknown')+' · Saved frames and render logs are tracked separately.');
+ for(const p of l.render?.projects||[]){const a=add($('cards'),'div','');add(a,'b',p.name+' · '+p.stage);
+ if(p.done==null){add(a,'p','No verified count');continue}
+ let n=Math.max(p.done,p.reported||0);let bar=add(a,'progress','');bar.max=p.total;bar.value=n;
+ add(a,'p',`${(100*n/p.total).toFixed(1)}% · ${n}/${p.total} frames · ${p.total-n} remaining · ${p.done} verified · ${n===p.total?'Check export separately':p.eta?'ETA ≈ '+Math.ceil(p.eta/60)+' min':'ETA unavailable'}`);
+ if(p.missing?.length)add(a,'p','Unsaved ranges: '+p.missing.map(([a,b])=>a+'–'+b).join(', '));
+ for(const s of p.slots||[])add(a,'div',`P${s.slot} · ${s.gpu} · ${s.done}/${s.total} · ${stamp(s.time)}`,'row')}
+ }catch{$('time').textContent='Disconnected · Telegram /panel';$('time').className='bad'}}
+async function job(name,data={}){try{const r=await fetch('/'+name,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+ if(name==='logout'){location.replace('/login');return}
+ if(name==='recovery'&&r.ok){let a=document.createElement('a');a.download='studio-recovery.key';a.href=URL.createObjectURL(await r.blob());a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);return}
+ $('notice').textContent=(await r.text()).slice(0,160);refresh()}catch{$('notice').textContent='Connection error'}}
+document.querySelectorAll('[data-job]').forEach(x=>x.onclick=()=>job(x.dataset.job));$('refresh').onclick=refresh;
+refresh();setInterval(refresh,20000)
+</script></html>

@@ -1,0 +1,71 @@
+#!/root/ops-env/bin/python
+"""colab <notebook.ipynb|url> -- open Colab in the running Chrome, run it, keep it open until done.
+
+Connects to the Chrome already running on :9222 (the one you logged into Google with),
+so no login is needed. Waits until the notebook finishes, then prints where the output is.
+"""
+import sys, time, json, runpy
+from playwright.sync_api import sync_playwright
+
+def verification_pause(pg):
+    if not pg.url.startswith('https://colab.research.google.com/'):
+        return
+    probe=runpy.run_path('/root/video-alert.py')['probe']
+    if not pg.evaluate(probe):return
+    print('Waiting for manual Colab verification. Telegram watcher active.',flush=True)
+    clear=0
+    while clear<2:
+        pg.wait_for_timeout(4000)
+        if pg.is_closed() or not pg.url.startswith('https://colab.research.google.com/'):
+            raise RuntimeError('Colab tab no longer available')
+        try:
+            clear=0 if pg.evaluate(probe) else clear+1
+        except Exception:
+            clear=0
+    print('Prompt cleared. Continuing Colab checks.',flush=True)
+
+def main():
+    target = sys.argv[1] if len(sys.argv) > 1 else "https://colab.research.google.com/"
+    if not target.startswith("http"):
+        target = "https://colab.research.google.com/#create=true"
+    with sync_playwright() as p:
+        b = p.chromium.connect_over_cdp("http://127.0.0.1:9222")
+        ctx = b.contexts[0]
+        pg = ctx.new_page()
+        pg.goto(target, wait_until="domcontentloaded", timeout=60000)
+        print("opened:", pg.url, flush=True)
+        # let the runtime come up
+        time.sleep(15)
+        verification_pause(pg)
+        # Runtime > Run all via the menu
+        try:
+            pg.get_by_role("menuitem", name="Runtime").click(timeout=15000)
+            time.sleep(1)
+            verification_pause(pg)
+            pg.get_by_text("Run all", exact=True).click(timeout=15000)
+            print("Run all clicked ✅", flush=True)
+        except Exception as e:
+            verification_pause(pg)
+            print("could not click Run all automatically:", e, flush=True)
+            print("Do it in the VNC window; this script will keep the tab open.", flush=True)
+        verification_pause(pg)
+        print("KEEP THIS TAB OPEN until the render finishes.", flush=True)
+        print("Watching for completion (max 6 h)...", flush=True)
+        last = ""
+        for i in range(6 * 60 * 2):   # 6 hours, every 30 s
+            time.sleep(30)
+            verification_pause(pg)
+            try:
+                title = pg.title()
+                body = pg.inner_text("body")[:400]
+            except Exception:
+                print("tab closed — the render may still be running server-side", flush=True)
+                return
+            if "Complete" in body or "Finished" in body or "done" in body.lower():
+                print("looks done ✅", flush=True)
+                return
+            if i % 4 == 0:
+                print(f"[{i*30//60}m] still running...", flush=True)
+
+if __name__ == "__main__":
+    main()

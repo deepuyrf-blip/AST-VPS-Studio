@@ -1,0 +1,10 @@
+{
+  "id": "mint",
+  "name": "Mint trail hoodie",
+  "tags": "studio5 original casual sports",
+  "hair": "custom",
+  "files": {
+    "shirt": "shirt.webp",
+    "pants": "pants.webp"
+  }
+}

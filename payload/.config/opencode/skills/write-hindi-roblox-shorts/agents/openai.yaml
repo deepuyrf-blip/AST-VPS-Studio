@@ -1,0 +1,4 @@
+interface:
+  display_name: "हिंदी Roblox स्टोरी राइटर"
+  short_description: "बोलचाल की हिंदी में Roblox स्क्रिप्ट, टाइटल और डिस्क्रिप्शन"
+  default_prompt: "$write-hindi-roblox-shorts से इस कहानी का हिंदी वॉइसओवर, टाइटल और डिस्क्रिप्शन बनाओ।"

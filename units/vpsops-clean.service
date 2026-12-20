@@ -1,0 +1,8 @@
+[Unit]
+Description=Remove old abandoned video package temporary files
+[Service]
+Type=oneshot
+WorkingDirectory=/root
+ExecStart=/root/ops-env/bin/python -m vpsops.maintenance clean
+UMask=0077
+Nice=18

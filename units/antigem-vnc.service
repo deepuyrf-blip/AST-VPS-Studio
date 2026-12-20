@@ -1,0 +1,9 @@
+[Unit]
+Description=AST virtual display and local VNC
+After=network.target
+[Service]
+ExecStart=/bin/bash /root/vnc-stack.sh
+Restart=on-failure
+RestartSec=10
+[Install]
+WantedBy=multi-user.target

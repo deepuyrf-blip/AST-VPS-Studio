@@ -1,0 +1,847 @@
+{
+ "eyes": {
+  "HardBlink": {
+   "file": "eyes-HardBlink.png",
+   "mood": "tired",
+   "blink": "eyes-squintblink.png"
+  },
+  "Normal": {
+   "file": "eyes-Normal.png",
+   "mood": "calm",
+   "blink": "eyes-ClosedEyes.png"
+  },
+  "Happy": {
+   "file": "eyes-Happy.png",
+   "mood": "happy",
+   "blink": "eyes-Happy.png"
+  },
+  "Tired": {
+   "file": "eyes-Tired.png",
+   "mood": "tired",
+   "blink": "eyes-squintblink.png"
+  },
+  "Normal2": {
+   "file": "eyes-Normal2.png",
+   "mood": "calm",
+   "blink": "eyes-ClosedEyes.png"
+  },
+  "Squint": {
+   "file": "eyes-Squint.png",
+   "mood": "tired",
+   "blink": "eyes-squintblink.png"
+  },
+  "Scared": {
+   "file": "eyes-Scared.png",
+   "mood": "scared",
+   "blink": "eyes-ClosedEyes.png"
+  },
+  "Blink": {
+   "file": "eyes-Blink.png",
+   "mood": "tired",
+   "blink": "eyes-squintblink.png"
+  },
+  "relived": {
+   "file": "eyes-relived.png",
+   "mood": "happy",
+   "blink": "eyes-Happy.png"
+  },
+  "HardBlink2": {
+   "file": "eyes-HardBlink2.png",
+   "mood": "tired",
+   "blink": "eyes-squintblink.png"
+  },
+  "Normal3": {
+   "file": "eyes-Normal3.png",
+   "mood": "calm",
+   "blink": "eyes-ClosedEyes.png"
+  },
+  "Grumpy": {
+   "file": "eyes-Grumpy.png",
+   "mood": "angry",
+   "blink": "eyes-AngryBlink.png"
+  },
+  "DefaultHappyFaceEyesbutupsidedowm": {
+   "file": "eyes-DefaultHappyFaceEyesbutupsidedowm.png",
+   "mood": "happy",
+   "blink": "eyes-Happy.png"
+  },
+  "tired": {
+   "file": "eyes-tired.png",
+   "mood": "tired",
+   "blink": "eyes-squintblink.png"
+  },
+  "concerned": {
+   "file": "eyes-concerned.png",
+   "mood": "scared",
+   "blink": "eyes-ClosedEyes.png"
+  },
+  "worried_sad": {
+   "file": "eyes-worried_sad.png",
+   "mood": "scared",
+   "blink": "eyes-ClosedEyes.png"
+  },
+  "confused": {
+   "file": "eyes-confused.png",
+   "mood": "confused",
+   "blink": "eyes-ConfusedBlink.png"
+  },
+  "confusediv": {
+   "file": "eyes-confusediv.png",
+   "mood": "confused",
+   "blink": "eyes-ConfusedBlinkiv.png"
+  },
+  "crazyiv": {
+   "file": "eyes-crazyiv.png",
+   "mood": "crazy",
+   "blink": "eyes-ClosedEyes.png"
+  },
+  "Cute1": {
+   "file": "eyes-Cute1.png",
+   "mood": "cute",
+   "blink": "eyes-ClosedEyes.png"
+  },
+  "Cute2": {
+   "file": "eyes-Cute2.png",
+   "mood": "cute",
+   "blink": "eyes-ClosedEyes.png"
+  },
+  "Cute1iv": {
+   "file": "eyes-Cute1iv.png",
+   "mood": "cute",
+   "blink": "eyes-ClosedEyes.png"
+  },
+  "Cute2iv": {
+   "file": "eyes-Cute2iv.png",
+   "mood": "cute",
+   "blink": "eyes-ClosedEyes.png"
+  },
+  "Normaleyebrow": {
+   "file": "eyes-Normaleyebrow.png",
+   "mood": "calm",
+   "blink": "eyes-Blinkeyebrow.png"
+  },
+  "concernedgrumpy": {
+   "file": "eyes-concernedgrumpy.png",
+   "mood": "scared",
+   "blink": "eyes-ClosedEyes.png"
+  },
+  "wink_left_scared": {
+   "file": "eyes-wink_left_scared.png",
+   "mood": "scared",
+   "blink": "eyes-ClosedEyes.png"
+  },
+  "ClosedEyes": {
+   "file": "eyes-ClosedEyes.png",
+   "mood": "tired",
+   "blink": "eyes-squintblink.png"
+  },
+  "stressed": {
+   "file": "eyes-stressed.png",
+   "mood": "scared",
+   "blink": "eyes-ClosedEyes.png"
+  },
+  "sideeye_right": {
+   "file": "eyes-sideeye_right.png",
+   "mood": "confused",
+   "blink": "eyes-ConfusedBlink.png"
+  },
+  "sideeye_left": {
+   "file": "eyes-sideeye_left.png",
+   "mood": "confused",
+   "blink": "eyes-ConfusedBlink.png"
+  },
+  "RaisedEyebrow": {
+   "file": "eyes-RaisedEyebrow.png",
+   "mood": "smug",
+   "blink": "eyes-raisedeyebrowblink.png"
+  },
+  "SquintEyebrow": {
+   "file": "eyes-SquintEyebrow.png",
+   "mood": "tired",
+   "blink": "eyes-squintblink.png"
+  },
+  "SquintEyebrowiv": {
+   "file": "eyes-SquintEyebrowiv.png",
+   "mood": "tired",
+   "blink": "eyes-squintblink.png"
+  },
+  "thinking": {
+   "file": "eyes-thinking.png",
+   "mood": "confused",
+   "blink": "eyes-ConfusedBlink.png"
+  },
+  "ConfusedBlink": {
+   "file": "eyes-ConfusedBlink.png",
+   "mood": "confused",
+   "blink": "eyes-ConfusedBlink.png"
+  },
+  "squintblinkiv": {
+   "file": "eyes-squintblinkiv.png",
+   "mood": "tired",
+   "blink": "eyes-squintblink.png"
+  },
+  "squintblink": {
+   "file": "eyes-squintblink.png",
+   "mood": "tired",
+   "blink": "eyes-squintblink.png"
+  },
+  "blockysideeye": {
+   "file": "eyes-blockysideeye.png",
+   "mood": "smug",
+   "blink": "eyes-raisedeyebrowblink.png"
+  },
+  "nonchalant": {
+   "file": "eyes-nonchalant.png",
+   "mood": "smug",
+   "blink": "eyes-raisedeyebrowblink.png"
+  },
+  "twitch": {
+   "file": "eyes-twitch.png",
+   "mood": "crazy",
+   "blink": "eyes-ClosedEyes.png"
+  },
+  "originaltired": {
+   "file": "eyes-originaltired.png",
+   "mood": "tired",
+   "blink": "eyes-squintblink.png"
+  },
+  "eyebrowscared": {
+   "file": "eyes-eyebrowscared.png",
+   "mood": "scared",
+   "blink": "eyes-Blinkeyebrow.png"
+  },
+  "DefaultHappyFaceEyes": {
+   "file": "eyes-DefaultHappyFaceEyes.png",
+   "mood": "happy",
+   "blink": "eyes-Happy.png"
+  },
+  "sadsquint": {
+   "file": "eyes-sadsquint.png",
+   "mood": "sad",
+   "blink": "eyes-ClosedEyes.png"
+  },
+  "eyebrowconfused": {
+   "file": "eyes-eyebrowconfused.png",
+   "mood": "confused",
+   "blink": "eyes-ConfusedBlink.png"
+  },
+  "eyebrowconfusediv": {
+   "file": "eyes-eyebrowconfusediv.png",
+   "mood": "confused",
+   "blink": "eyes-ConfusedBlinkiv.png"
+  },
+  "eyebrowconfusedraised": {
+   "file": "eyes-eyebrowconfusedraised.png",
+   "mood": "confused",
+   "blink": "eyes-ConfusedBlink.png"
+  },
+  "sideeye_browroght": {
+   "file": "eyes-sideeye_browroght.png",
+   "mood": "confused",
+   "blink": "eyes-ConfusedBlink.png"
+  },
+  "sideeye_browleft": {
+   "file": "eyes-sideeye_browleft.png",
+   "mood": "confused",
+   "blink": "eyes-ConfusedBlink.png"
+  },
+  "Happy2": {
+   "file": "eyes-Happy2.png",
+   "mood": "happy",
+   "blink": "eyes-Happy.png"
+  },
+  "Tired2": {
+   "file": "eyes-Tired2.png",
+   "mood": "tired",
+   "blink": "eyes-squintblink.png"
+  },
+  "Excited": {
+   "file": "eyes-Excited.png",
+   "mood": "happy",
+   "blink": "eyes-Happy.png"
+  },
+  "AngrySquint": {
+   "file": "eyes-AngrySquint.png",
+   "mood": "angry",
+   "blink": "eyes-AngryBlink.png"
+  },
+  "Dead": {
+   "file": "eyes-Dead.png",
+   "mood": "dead",
+   "blink": "eyes-ClosedEyes.png"
+  },
+  "Deadiv": {
+   "file": "eyes-Deadiv.png",
+   "mood": "dead",
+   "blink": "eyes-ClosedEyes.png"
+  },
+  "Dead2": {
+   "file": "eyes-Dead2.png",
+   "mood": "dead",
+   "blink": "eyes-ClosedEyes.png"
+  },
+  "wink_right_scared": {
+   "file": "eyes-wink_right_scared.png",
+   "mood": "scared",
+   "blink": "eyes-ClosedEyes.png"
+  },
+  "exaggeratedblink": {
+   "file": "eyes-exaggeratedblink.png",
+   "mood": "tired",
+   "blink": "eyes-squintblink.png"
+  },
+  "ConfusedBlinkiv": {
+   "file": "eyes-ConfusedBlinkiv.png",
+   "mood": "confused",
+   "blink": "eyes-ConfusedBlinkiv.png"
+  },
+  "blockysideeyeiv": {
+   "file": "eyes-blockysideeyeiv.png",
+   "mood": "confused",
+   "blink": "eyes-ConfusedBlinkiv.png"
+  },
+  "twitchiv": {
+   "file": "eyes-twitchiv.png",
+   "mood": "crazy",
+   "blink": "eyes-ClosedEyes.png"
+  },
+  "focusedsquint": {
+   "file": "eyes-focusedsquint.png",
+   "mood": "tired",
+   "blink": "eyes-squintblink.png"
+  },
+  "sadscaredsquint": {
+   "file": "eyes-sadscaredsquint.png",
+   "mood": "scared",
+   "blink": "eyes-ClosedEyes.png"
+  },
+  "eyebrowconfusedraisediv": {
+   "file": "eyes-eyebrowconfusedraisediv.png",
+   "mood": "confused",
+   "blink": "eyes-ConfusedBlinkiv.png"
+  },
+  "angry_eyes": {
+   "file": "eyes-angry_eyes.png",
+   "mood": "angry",
+   "blink": "eyes-AngryBlink.png"
+  },
+  "AngryEyesBEST": {
+   "file": "eyes-AngryEyesBEST.png",
+   "mood": "angry",
+   "blink": "eyes-AngryBlink.png"
+  },
+  "AngryBlink": {
+   "file": "eyes-AngryBlink.png",
+   "mood": "angry",
+   "blink": "eyes-AngryBlink.png"
+  },
+  "AngrySquintBetter": {
+   "file": "eyes-AngrySquintBetter.png",
+   "mood": "angry",
+   "blink": "eyes-AngryBlink.png"
+  },
+  "wink_left": {
+   "file": "eyes-wink_left.png",
+   "mood": "smug",
+   "blink": "eyes-raisedeyebrowblink.png"
+  },
+  "wink_right": {
+   "file": "eyes-wink_right.png",
+   "mood": "smug",
+   "blink": "eyes-raisedeyebrowblink.png"
+  },
+  "Blinkeyebrow": {
+   "file": "eyes-Blinkeyebrow.png",
+   "mood": "tired",
+   "blink": "eyes-squintblink.png"
+  },
+  "evil_iv": {
+   "file": "eyes-evil_iv.png",
+   "mood": "angry",
+   "blink": "eyes-AngryBlink.png"
+  },
+  "evil": {
+   "file": "eyes-evil.png",
+   "mood": "angry",
+   "blink": "eyes-AngryBlink.png"
+  },
+  "focusedsquintscared": {
+   "file": "eyes-focusedsquintscared.png",
+   "mood": "scared",
+   "blink": "eyes-ClosedEyes.png"
+  },
+  "ScaredSquint": {
+   "file": "eyes-ScaredSquint.png",
+   "mood": "scared",
+   "blink": "eyes-ClosedEyes.png"
+  },
+  "peek": {
+   "file": "eyes-peek.png",
+   "mood": "confused",
+   "blink": "eyes-ConfusedBlink.png"
+  },
+  "peekiv": {
+   "file": "eyes-peekiv.png",
+   "mood": "confused",
+   "blink": "eyes-ConfusedBlinkiv.png"
+  },
+  "AngryEyes": {
+   "file": "eyes-AngryEyes.png",
+   "mood": "angry",
+   "blink": "eyes-AngryBlink.png"
+  },
+  "AngryEyesiv": {
+   "file": "eyes-AngryEyesiv.png",
+   "mood": "angry",
+   "blink": "eyes-AngryBlink.png"
+  },
+  "superfocusedsquintscared": {
+   "file": "eyes-superfocusedsquintscared.png",
+   "mood": "scared",
+   "blink": "eyes-ClosedEyes.png"
+  },
+  "superfocusedsquint": {
+   "file": "eyes-superfocusedsquint.png",
+   "mood": "tired",
+   "blink": "eyes-squintblink.png"
+  },
+  "happyeyebrow": {
+   "file": "eyes-happyeyebrow.png",
+   "mood": "happy",
+   "blink": "eyes-Blinkeyebrow.png"
+  },
+  "devestoahhiv": {
+   "file": "eyes-devestoahhiv.png",
+   "mood": "crazy",
+   "blink": "eyes-ClosedEyes.png"
+  },
+  "devestoahh": {
+   "file": "eyes-devestoahh.png",
+   "mood": "crazy",
+   "blink": "eyes-ClosedEyes.png"
+  },
+  "wondering": {
+   "file": "eyes-wondering.png",
+   "mood": "confused",
+   "blink": "eyes-ConfusedBlink.png"
+  },
+  "wonderingraised": {
+   "file": "eyes-wonderingraised.png",
+   "mood": "confused",
+   "blink": "eyes-ConfusedBlink.png"
+  },
+  "wonderingscared": {
+   "file": "eyes-wonderingscared.png",
+   "mood": "scared",
+   "blink": "eyes-ClosedEyes.png"
+  },
+  "wonderingraisedscared": {
+   "file": "eyes-wonderingraisedscared.png",
+   "mood": "scared",
+   "blink": "eyes-ClosedEyes.png"
+  },
+  "raisedeyebrowblink": {
+   "file": "eyes-raisedeyebrowblink.png",
+   "mood": "smug",
+   "blink": "eyes-raisedeyebrowblink.png"
+  },
+  "eyebrowblink": {
+   "file": "eyes-eyebrowblink.png",
+   "mood": "tired",
+   "blink": "eyes-squintblink.png"
+  }
+ },
+ "mouths": {
+  "Normal": {
+   "file": "mouth-Normal.png",
+   "mood": "calm"
+  },
+  "Sad": {
+   "file": "mouth-Sad.png",
+   "mood": "sad"
+  },
+  "Oooh": {
+   "file": "mouth-Oooh.png",
+   "mood": "scared"
+  },
+  "Happy": {
+   "file": "mouth-Happy.png",
+   "mood": "happy"
+  },
+  "HappyOpened": {
+   "file": "mouth-HappyOpened.png",
+   "mood": "happy"
+  },
+  "AngryOpened": {
+   "file": "mouth-AngryOpened.png",
+   "mood": "angry"
+  },
+  "Normal2": {
+   "file": "mouth-Normal2.png",
+   "mood": "calm"
+  },
+  "Sad2": {
+   "file": "mouth-Sad2.png",
+   "mood": "sad"
+  },
+  "Oooh2": {
+   "file": "mouth-Oooh2.png",
+   "mood": "scared"
+  },
+  "Happy2": {
+   "file": "mouth-Happy2.png",
+   "mood": "happy"
+  },
+  "HappyOpened2": {
+   "file": "mouth-HappyOpened2.png",
+   "mood": "happy"
+  },
+  "f": {
+   "file": "mouth-f.png",
+   "mood": "calm"
+  },
+  "neutral": {
+   "file": "mouth-neutral.png",
+   "mood": "calm"
+  },
+  "HappyHalf": {
+   "file": "mouth-HappyHalf.png",
+   "mood": "happy"
+  },
+  "happyclosed": {
+   "file": "mouth-happyclosed.png",
+   "mood": "happy"
+  },
+  "yellingsad": {
+   "file": "mouth-yellingsad.png",
+   "mood": "sad"
+  },
+  "oh": {
+   "file": "mouth-oh.png",
+   "mood": "scared"
+  },
+  "munching": {
+   "file": "mouth-munching.png",
+   "mood": "crazy"
+  },
+  "cutemouth": {
+   "file": "mouth-cutemouth.png",
+   "mood": "cute"
+  },
+  "happyyelling": {
+   "file": "mouth-happyyelling.png",
+   "mood": "happy"
+  },
+  "smiriiv": {
+   "file": "mouth-smiriiv.png",
+   "mood": "smug"
+  },
+  "happyyellingteeth": {
+   "file": "mouth-happyyellingteeth.png",
+   "mood": "happy"
+  },
+  "yellingsadteeth": {
+   "file": "mouth-yellingsadteeth.png",
+   "mood": "sad"
+  },
+  "craving": {
+   "file": "mouth-craving.png",
+   "mood": "love"
+  },
+  "kiss": {
+   "file": "mouth-kiss.png",
+   "mood": "love"
+  },
+  "cutermouth": {
+   "file": "mouth-cutermouth.png",
+   "mood": "cute"
+  },
+  "AngryOpened2": {
+   "file": "mouth-AngryOpened2.png",
+   "mood": "angry"
+  },
+  "o": {
+   "file": "mouth-o.png",
+   "mood": "scared"
+  },
+  "sadclosed": {
+   "file": "mouth-sadclosed.png",
+   "mood": "sad"
+  },
+  "yellhappyteeth": {
+   "file": "mouth-yellhappyteeth.png",
+   "mood": "happy"
+  },
+  "munchingiv": {
+   "file": "mouth-munchingiv.png",
+   "mood": "crazy"
+  },
+  "yell": {
+   "file": "mouth-yell.png",
+   "mood": "angry"
+  },
+  "yellhappy": {
+   "file": "mouth-yellhappy.png",
+   "mood": "happy"
+  },
+  "yellteeth": {
+   "file": "mouth-yellteeth.png",
+   "mood": "angry"
+  },
+  "SadHalf": {
+   "file": "mouth-SadHalf.png",
+   "mood": "sad"
+  },
+  "cravingiv": {
+   "file": "mouth-cravingiv.png",
+   "mood": "love"
+  },
+  "smirk": {
+   "file": "mouth-smirk.png",
+   "mood": "smug"
+  },
+  "agressivef": {
+   "file": "mouth-agressivef.png",
+   "mood": "angry"
+  },
+  "cutemouthiv": {
+   "file": "mouth-cutemouthiv.png",
+   "mood": "cute"
+  },
+  "kissiv": {
+   "file": "mouth-kissiv.png",
+   "mood": "love"
+  },
+  "confusedmouth": {
+   "file": "mouth-confusedmouth.png",
+   "mood": "crazy"
+  },
+  "cutermouthsad": {
+   "file": "mouth-cutermouthsad.png",
+   "mood": "cute"
+  },
+  "HappyHalfiv": {
+   "file": "mouth-HappyHalfiv.png",
+   "mood": "happy"
+  },
+  "sad": {
+   "file": "mouth-sad.png",
+   "mood": "sad"
+  },
+  "munchingboth": {
+   "file": "mouth-munchingboth.png",
+   "mood": "crazy"
+  },
+  "angryteeth": {
+   "file": "mouth-angryteeth.png",
+   "mood": "angry"
+  },
+  "HappyHalf2": {
+   "file": "mouth-HappyHalf2.png",
+   "mood": "happy"
+  },
+  "teeth": {
+   "file": "mouth-teeth.png",
+   "mood": "angry"
+  },
+  "smirksad": {
+   "file": "mouth-smirksad.png",
+   "mood": "sad"
+  },
+  "agressivefiv": {
+   "file": "mouth-agressivefiv.png",
+   "mood": "angry"
+  },
+  "confusedmouthiv": {
+   "file": "mouth-confusedmouthiv.png",
+   "mood": "crazy"
+  },
+  "cutermouthleft": {
+   "file": "mouth-cutermouthleft.png",
+   "mood": "cute"
+  },
+  "a": {
+   "file": "mouth-a.png",
+   "mood": "calm"
+  },
+  "gr": {
+   "file": "mouth-gr.png",
+   "mood": "angry"
+  },
+  "happygr": {
+   "file": "mouth-happygr.png",
+   "mood": "happy"
+  },
+  "SadHalf2": {
+   "file": "mouth-SadHalf2.png",
+   "mood": "sad"
+  },
+  "derp": {
+   "file": "mouth-derp.png",
+   "mood": "crazy"
+  },
+  "SadHalfiv": {
+   "file": "mouth-SadHalfiv.png",
+   "mood": "sad"
+  },
+  "smirksadiv": {
+   "file": "mouth-smirksadiv.png",
+   "mood": "sad"
+  },
+  "muchymunchy": {
+   "file": "mouth-muchymunchy.png",
+   "mood": "crazy"
+  },
+  "happya": {
+   "file": "mouth-happya.png",
+   "mood": "happy"
+  },
+  "cutermouthright": {
+   "file": "mouth-cutermouthright.png",
+   "mood": "cute"
+  },
+  "teethmouth": {
+   "file": "mouth-teethmouth.png",
+   "mood": "angry"
+  },
+  "happyteethmouth": {
+   "file": "mouth-happyteethmouth.png",
+   "mood": "happy"
+  },
+  "derpiv": {
+   "file": "mouth-derpiv.png",
+   "mood": "crazy"
+  },
+  "HappyHalf3": {
+   "file": "mouth-HappyHalf3.png",
+   "mood": "happy"
+  },
+  "SUPERmuchymunchy": {
+   "file": "mouth-SUPERmuchymunchy.png",
+   "mood": "crazy"
+  },
+  "eeeeeeee": {
+   "file": "mouth-eeeeeeee.png",
+   "mood": "calm"
+  },
+  "sadeeeeeeee": {
+   "file": "mouth-sadeeeeeeee.png",
+   "mood": "sad"
+  },
+  "cutermouthsadleft": {
+   "file": "mouth-cutermouthsadleft.png",
+   "mood": "cute"
+  },
+  "teethcloser": {
+   "file": "mouth-teethcloser.png",
+   "mood": "angry"
+  },
+  "happyteethcloser": {
+   "file": "mouth-happyteethcloser.png",
+   "mood": "happy"
+  },
+  "SadHalf3": {
+   "file": "mouth-SadHalf3.png",
+   "mood": "sad"
+  },
+  "happycloser": {
+   "file": "mouth-happycloser.png",
+   "mood": "happy"
+  },
+  "sadcloser": {
+   "file": "mouth-sadcloser.png",
+   "mood": "sad"
+  },
+  "cutermouthsadright": {
+   "file": "mouth-cutermouthsadright.png",
+   "mood": "cute"
+  },
+  "s": {
+   "file": "mouth-s.png",
+   "mood": "calm"
+  },
+  "sade": {
+   "file": "mouth-sade.png",
+   "mood": "sad"
+  },
+  "happye": {
+   "file": "mouth-happye.png",
+   "mood": "happy"
+  },
+  "happys": {
+   "file": "mouth-happys.png",
+   "mood": "happy"
+  },
+  "happyr": {
+   "file": "mouth-happyr.png",
+   "mood": "happy"
+  },
+  "sad2better": {
+   "file": "mouth-sad2better.png",
+   "mood": "sad"
+  },
+  "happyrteeth": {
+   "file": "mouth-happyrteeth.png",
+   "mood": "happy"
+  },
+  "sadrteeth": {
+   "file": "mouth-sadrteeth.png",
+   "mood": "sad"
+  }
+ },
+ "decals": {
+  "Angry": {
+   "file": "decal-Angry.png"
+  },
+  "TearDrops": {
+   "file": "decal-TearDrops.png"
+  },
+  "Blush": {
+   "file": "decal-Blush.png"
+  },
+  "Bruise": {
+   "file": "decal-Bruise.png"
+  },
+  "CartoonyTearDro": {
+   "file": "decal-CartoonyTearDro.png"
+  },
+  "TearDrop": {
+   "file": "decal-TearDrop.png"
+  },
+  "Normal": {
+   "file": "decal-Normal.png"
+  }
+ },
+ "talk": {
+  "calm": [
+   "mouth-s.png",
+   "mouth-a.png",
+   "mouth-eeeeeeee.png",
+   "mouth-o.png"
+  ],
+  "happy": [
+   "mouth-happys.png",
+   "mouth-happya.png",
+   "mouth-happye.png",
+   "mouth-oh.png"
+  ],
+  "sad": [
+   "mouth-sadclosed.png",
+   "mouth-sade.png",
+   "mouth-sadeeeeeeee.png",
+   "mouth-oh.png"
+  ],
+  "angry": [
+   "mouth-angryteeth.png",
+   "mouth-yellteeth.png",
+   "mouth-agressivef.png",
+   "mouth-yell.png"
+  ],
+  "scared": [
+   "mouth-SadHalf.png",
+   "mouth-Oooh.png",
+   "mouth-yellingsad.png",
+   "mouth-o.png"
+  ]
+ }
+}

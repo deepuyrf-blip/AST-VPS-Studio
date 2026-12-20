@@ -1,0 +1,4 @@
+[Service]
+Type=oneshot
+UMask=0077
+ExecStart=/root/ops-env/bin/python /root/.local/bin/oc-board.py

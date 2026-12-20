@@ -1,0 +1,9 @@
+[Unit]
+Description=Colab verification and OpenCode permission notifications
+[Service]
+WorkingDirectory=/root
+ExecStart=/root/ops-env/bin/python /root/video-alert.py watch
+Restart=on-failure
+RestartSec=10
+[Install]
+WantedBy=default.target

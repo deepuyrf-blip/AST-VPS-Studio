@@ -1,0 +1,12 @@
+[Unit]
+Description=Authenticated studio panel and noVNC gateway
+After=network.target
+[Service]
+WorkingDirectory=/root
+ExecStart=/root/ops-env/bin/python -m vpsops.web
+Restart=always
+RestartSec=5
+UMask=0077
+NoNewPrivileges=yes
+[Install]
+WantedBy=multi-user.target

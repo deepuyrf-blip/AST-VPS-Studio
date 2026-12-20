@@ -1,0 +1,18 @@
+#!/usr/bin/python3
+import json,os,time,sys,re
+from pathlib import Path
+os.umask(0o077)
+stage,*args=sys.argv[1:]
+if stage not in ('coding','coded','preview','approval','approved','rendering','checking','delivered','blocked','paused','stopped'):
+    sys.exit('Invalid stage')
+p=Path('/root/.local/state/video-muse/handoff.json')
+p.parent.mkdir(parents=True,exist_ok=True)
+row={'stage':stage,'time':int(time.time())}
+if stage=='rendering':
+    project,rev,total=args
+    if not re.fullmatch('[a-zA-Z0-9_-]{1,80}',project) or not re.fullmatch('[a-f0-9]{12,64}',rev) or not 0<int(total)<=1000000:
+        sys.exit('Invalid project metadata')
+    row.update(project=project,revision=rev,total=int(total))
+tmp=p.with_suffix('.new')
+tmp.write_text(json.dumps({'events':[row]}))
+tmp.replace(p)
