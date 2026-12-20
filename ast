@@ -4,6 +4,11 @@ export XDG_RUNTIME_DIR=/run/user/0
 repo=$(cat /root/.ast-repo)
 cd "$repo"
 case "${1:-doctor}" in
+import)
+    exec bash migrate.sh "${2:-}";;
+hf)
+    /root/ops-env/bin/python /root/vpsops/hf_status.py --setup
+    systemctl enable --now ast-hf.timer;;
 doctor)
     fail=0
     for s in antigem-bot antigem-vnc antigem-chrome vpsops-panel vpsops-monitor vpsops-tunnel vpsops-clean.timer; do
@@ -12,6 +17,15 @@ doctor)
     for s in video-alert oc-board.timer oc-quota.timer; do
         printf '%-30s' "$s"; systemctl --user is-active "$s" || fail=1
     done
+    for s in video-link muse-action vps-proxy; do
+        printf '%-30s' "$s"; systemctl is-active "$s" || echo "Check: journalctl -u $s"
+    done
+    if [[ -x /root/.antigem/agy_ide_bridge ]]; then
+        printf '%-30s' antigem-bridge;systemctl is-active antigem-bridge || fail=1
+    else
+        echo "AntiGem binaries not imported"
+    fi
+    [[ -s /root/.config/ast-hf.json ]] || echo 'Optional HF status disabled'
     for url in 18940/live 9222/json/version 19941/ready; do
         curl --retry 4 --retry-delay 2 --retry-all-errors --max-time 5 -fsS "http://127.0.0.1:$url" -o /dev/null || fail=1
     done
@@ -32,5 +46,5 @@ repair)
     exec /usr/local/bin/ast doctor;;
 voice)
     /root/ops-env/bin/python -c "from huggingface_hub import snapshot_download; snapshot_download('Systran/faster-whisper-small',local_dir='/root/.cache/ast-asr/faster-whisper-small',allow_patterns=['*.json','model.bin','vocabulary.*'])";;
-*) echo 'ast doctor | configure | update | repair | voice';exit 2;;
+*) echo 'ast doctor | configure | update | repair | voice | import | hf';exit 2;;
 esac

@@ -1,0 +1,10 @@
+[Unit]
+Description=Publish aggregate health to a private Hugging Face dataset
+ConditionPathExists=/root/.config/ast-hf.json
+[Service]
+Type=oneshot
+WorkingDirectory=/root
+ExecStart=/root/ops-env/bin/python /root/vpsops/hf_status.py
+UMask=0077
+TimeoutStartSec=90
+NoNewPrivileges=yes

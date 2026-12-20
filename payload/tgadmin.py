@@ -10,8 +10,11 @@ units={
  'alerts':('Approval / CAPTCHA','video-alert.service'),
  'limits':('Usage dashboard','oc-board.timer'), 'switch':('Quota monitor','oc-quota.timer'),
  'disk':('Disk',None),'ram':('RAM',None)}
-for optional in ('relay','bridge','hub','web'):
+for optional in ('relay','web'):
     units.pop(optional,None)
+if not os.path.isfile('/root/.antigem/agy_ide_bridge'):
+    units.pop('hub');units.pop('bridge')
+units.update(muse=('Muse updates','video-link'),actions=('Muse actions','muse-action'),proxy=('VPS proxy','vps-proxy'))
 lock=threading.Lock()
 def run(*args,timeout=6):
     return subprocess.run(args,capture_output=True,text=True,timeout=timeout)
@@ -42,13 +45,10 @@ def check(k):
             http(1236,'/api/health')
             detail='API 200'
         if k=='hub':http(1237,'/')
-        if k=='relay':
-            pid=ctl(u,'show','-p','MainPID','--value').stdout.strip()
-            children=run('pgrep','-P',pid).stdout.split() if pid.isdigit() and int(pid)>1 else []
-            links=run('ss','-Htnp','state','established').stdout.splitlines()
-            if not any('pid='+p+',' in line and ':443 ' in line for p in children+[pid] for line in links):
-                return False,'no relay connection'
-            detail='TCP 443'
+        if k=='proxy':
+            for port in (8888,1080):
+                with socket.create_connection(('127.0.0.1',port),timeout=2):pass
+            detail='Local only'
         if k=='web':http(8090,'/')
         if k=='limits' and time.time()-os.stat('/root/.cache/oc-limit.txt').st_mtime>180:
             return False,'data stale'
@@ -76,7 +76,7 @@ def fix(k):
         if run('/usr/sbin/sshd','-t').returncode:return 'SSH config invalid. Restart roka.'
         action='reload' if ctl(u,'is-active').returncode==0 else 'start'
     elif k=='vnc' and ctl(u,'is-active').returncode==0:
-        repair=run('/usr/local/sbin/antigem-vnc-recover',timeout=55)
+        repair=ctl('vpsops-local-vnc','start')
         if repair.returncode==0 and check(k)[0]:
             return '✅ VNC verified. Desktop aur Chrome chalu hain.'
         return 'VNC repair confirm nahi hua. Desktop aur Chrome ko restart nahi kiya.'

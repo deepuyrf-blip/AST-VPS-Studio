@@ -73,6 +73,10 @@ systemctl enable --now vpsops-local-vnc.service antigem-vnc.service antigem-chro
 systemctl --user enable --now video-alert.service oc-board.timer oc-quota.timer
 systemctl enable --now vpsops-monitor.service
 bash extras.sh activate
+if [[ ${1:-} != --update && -t 0 ]]; then
+    read -rp 'Old VPS SSH host for projects, memory and AntiGem/Muse binaries (Enter to skip): ' old
+    if [[ -n $old ]]; then bash migrate.sh "$old" || echo 'Import incomplete. Retry: ast import'; fi
+fi
 if [[ ${1:-} == --update ]]; then
     systemctl restart antigem-bot vpsops-panel vpsops-monitor
     systemctl --user restart video-alert

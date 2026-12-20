@@ -1,0 +1,15 @@
+[Unit]
+Description=AntiGem local bridge and AGY hub
+After=network-online.target
+ConditionPathIsExecutable=/root/.antigem/agy_ide_bridge
+ConditionPathIsExecutable=/root/.local/bin/agy
+[Service]
+WorkingDirectory=/root
+Environment=HOME=/root
+Environment=XDG_RUNTIME_DIR=/run/user/0
+ExecStart=/root/.antigem/agy_ide_bridge --bind 127.0.0.1 --port 1236 --hub-port 1237 --bin /root/.local/bin/agy --opencode-bin /root/.opencode/bin/opencode --no-dsh --tz Asia/Kolkata --force
+Restart=on-failure
+RestartSec=15
+UMask=0077
+[Install]
+WantedBy=multi-user.target
