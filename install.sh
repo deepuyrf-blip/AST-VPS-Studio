@@ -9,6 +9,7 @@ fi
 [[ $ID == ubuntu && $VERSION_ID == 24.04 && $(uname -m) == x86_64 ]] || { echo 'Need Ubuntu 24.04 x86-64 with systemd'; exit 1; }
 if [[ ${1:-} == --ci ]]; then
     [[ ${GITHUB_ACTIONS:-} == true && -f /.dockerenv ]] || exit 1
+    unset GITHUB_ACTIONS
 else
     [[ -d /run/systemd/system ]] || exit 1
 fi
