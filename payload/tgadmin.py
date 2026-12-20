@@ -16,6 +16,15 @@ if not os.path.isfile('/root/.antigem/agy_ide_bridge'):
     units.pop('hub');units.pop('bridge')
 units.update(muse=('Muse updates','video-link'),actions=('Muse actions','muse-action'),proxy=('VPS proxy','vps-proxy'))
 lock=threading.Lock()
+config='/root/.config/ast-supervisord.conf'
+sandbox=os.path.isfile(config)
+if sandbox:
+    units={k:(units[k][0],v) for k,v in dict(cdp='chrome',vnc='vnc',bot='bot',alerts='alerts',limits='usage',proxy='proxy').items()}
+    units.update(display=('Display','display'),novnc=('noVNC','novnc'),panel=('Panel','panel'),tunnel=('Tunnel','tunnel'))
+    units['vnc']=('VNC','vnc')
+    units['limits']=('Usage report job','usage')
+def supervisor(*args):
+    return run('supervisorctl','-c',config,*args,timeout=12)
 def run(*args,timeout=6):
     return subprocess.run(args,capture_output=True,text=True,timeout=timeout)
 
@@ -33,12 +42,20 @@ def check(k):
     u=units[k][1]
     try:
         detail=''
+        if sandbox:
+            status=supervisor('status',u).stdout.split()
+            if status[1:2]!=['RUNNING']:return False,' '.join(status[1:2]) or 'Supervisor unavailable'
+            if k=='novnc':http(6080,'/vnc.html')
+            if k=='panel':http(18940,'/live')
+            if k=='tunnel':http(19941,'/ready')
+            if k=='display' and run('xdpyinfo','-display',':1').returncode:return False,'X11 unavailable'
+            if k=='limits' and not os.path.exists('/root/.cache/oc-limit.txt'):return False,'report missing'
         if k in ('ssh','vnc'):
             port,head=(22,b'SSH-') if k=='ssh' else (5900,b'RFB ')
-            with socket.create_connection(('127.0.0.1',port),timeout=3) as s:
+            with socket.create_connection(('127.0.0.1',port),timeout=7 if sandbox else 3) as s:
                 if s.recv(12)[:4]!=head:return False,'invalid handshake'
             detail=str(port)
-            if k=='vnc':http(6080,'/vnc.html');detail+=' / 6080'
+            if k=='vnc' and not sandbox:http(6080,'/vnc.html');detail+=' / 6080'
         if k=='cdp':
             if not http(9222,'/json/version').json().get('webSocketDebuggerUrl'):return False,'CDP missing'
         if k=='bridge':
@@ -52,6 +69,7 @@ def check(k):
         if k=='web':http(8090,'/')
         if k=='limits' and time.time()-os.stat('/root/.cache/oc-limit.txt').st_mtime>180:
             return False,'data stale'
+        if sandbox:return True,detail
         if k in ('switch','limits'):
             if ctl(u.replace('.timer','.service'),'is-failed').returncode==0:return False,'last job failed'
         if k in ('disk','ram'):
@@ -72,6 +90,11 @@ def check(k):
 def fix(k):
     u=units[k][1]
     if not u or check(k)[0]:return 'Healthy ya manual check required. Koi restart nahi kiya.'
+    if sandbox:
+        if supervisor('status',u).stdout.split()[1:2] not in (['FATAL'],['STOPPED'],['EXITED']):
+            return 'Process active ya starting hai. Restart nahi kiya.'
+        supervisor('start',u)
+        return '✅ Verified' if check(k)[0] else 'Start verify nahi hua. ast diagnose chalao.'
     if k=='ssh':
         if run('/usr/sbin/sshd','-t').returncode:return 'SSH config invalid. Restart roka.'
         action='reload' if ctl(u,'is-active').returncode==0 else 'start'
@@ -110,12 +133,13 @@ def panel(bot,chat,key='refresh'):
         if key in units and units[key][1]:
             note=units[key][0]+': '+fix(key)
         with ThreadPoolExecutor(6) as pool:results=list(pool.map(check,units))
-        lines=['<b>VPS · Local health checks</b>',html.escape(note)]
+        lines=['<b>Altare · Supervisor</b>' if sandbox else '<b>VPS · Local health checks</b>',html.escape(note)]
+        if sandbox:lines.append('SSH: Altare managed · Muse aur auto-switch is mode mein disabled')
         buttons=[]
         for k,(ok,detail) in zip(units,results):
             name,u=units[k]
-            lines.append(('🟢 200 OK' if ok else '🔴 ERROR')+' · '+name+' '+html.escape(detail))
-            if not ok and u:
+            lines.append(('🟢 OK' if ok else '🔴 ERROR')+' · '+name+' '+html.escape(detail))
+            if not ok and u and (not sandbox or detail in ('FATAL','STOPPED','EXITED')):
                 label='Stop duplicate retry' if k=='bridge' and 'API 200' in detail else 'Fix '+name
                 buttons.append([dict(text='🔧 '+label,callback_data='admin|'+k)])
         buttons.append([dict(text='🔄 Refresh',callback_data='admin|refresh')])

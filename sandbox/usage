@@ -1,0 +1,5 @@
+#!/bin/bash
+while true; do
+    /root/ops-env/bin/python /root/.local/bin/oc-board.py
+    sleep 60
+done

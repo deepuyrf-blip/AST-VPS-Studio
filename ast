@@ -11,6 +11,13 @@ if [[ -f /root/.config/ast-supervisord.conf ]]; then
         supervisorctl -c "$config" status || true
         exit;;
     doctor) exec supervisorctl -c "$config" status;;
+    diagnose)
+        supervisorctl -c "$config" status || true
+        for app in chrome vnc usage; do
+            echo "$app:"
+            supervisorctl -c "$config" tail "$app" stderr | grep -Ei 'sandbox|namespace|operation not permitted|display unavailable|missing X server|permission denied|fatal|traceback|error:' | grep -viE 'https?://|token|password|cookie|@' | tail -4 || true
+        done
+        exit;;
     update)
         git pull --ff-only
         bash install.sh --sandbox || exit $?

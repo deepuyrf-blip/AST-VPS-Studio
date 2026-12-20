@@ -84,6 +84,8 @@ if [[ ${1:-} == --ci ]]; then
 fi
 if [[ ${1:-} == --sandbox ]]; then
     install -m600 sandbox/supervisord.conf /root/.config/ast-supervisord.conf
+    install -m755 sandbox/chrome /usr/local/bin/ast-chrome
+    install -m700 sandbox/usage /usr/local/bin/ast-usage
     ast sandbox-start
     ast voice || echo 'Voice model unavailable; retry with ast voice.'
     exec ast doctor
