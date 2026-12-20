@@ -1,5 +1,5 @@
 #!/usr/bin/python3
-import json,os,time,sys,re
+import json,os,time,sys,re,grp
 from pathlib import Path
 os.umask(0o077)
 stage,*args=sys.argv[1:]
@@ -8,11 +8,25 @@ if stage not in ('coding','coded','preview','approval','approved','rendering','c
 p=Path('/root/.local/state/video-muse/handoff.json')
 p.parent.mkdir(parents=True,exist_ok=True)
 row={'stage':stage,'time':int(time.time())}
+old=json.loads(p.read_text()).get('events',[]) if p.exists() else []
+if old and stage in ('checking','blocked','paused','delivered') and 'project' in old[-1]:
+    row.update({k:old[-1][k] for k in ('project','revision','total')})
 if stage=='rendering':
     project,rev,total=args
     if not re.fullmatch('[a-zA-Z0-9_-]{1,80}',project) or not re.fullmatch('[a-f0-9]{12,64}',rev) or not 0<int(total)<=1000000:
         sys.exit('Invalid project metadata')
     row.update(project=project,revision=rev,total=int(total))
 tmp=p.with_suffix('.new')
-tmp.write_text(json.dumps({'events':[row]}))
+events=(old+[row])[-100:]
+tmp.write_text(json.dumps({'events':events}))
 tmp.replace(p)
+feed=Path('/var/lib/muse-link/feed/view.json')
+if feed.parent.is_dir():
+    data=json.loads(feed.read_text())
+    data.update(published=row['time'],active=stage not in ('delivered','stopped'),status={'last_recorded':[stage]})
+    data['history']['recent_stage_log']=[time.strftime('%F %T UTC ',time.gmtime(x['time']))+x['stage'] for x in events[-10:]]
+    tmp=feed.with_suffix('.new')
+    tmp.write_text(json.dumps(data))
+    os.chown(tmp,0,grp.getgrnam('muse-link').gr_gid)
+    tmp.chmod(0o640)
+    tmp.replace(feed)

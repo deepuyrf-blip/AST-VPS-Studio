@@ -22,6 +22,7 @@ update)
     exec bash install.sh --update;;
 configure)
     /root/ops-env/bin/python configure.py
+    python3 init_settings.py
     systemctl restart antigem-bot vpsops-panel vpsops-monitor
     systemctl --user restart video-alert
     echo 'VNC password changes take effect on the next maintenance reboot.';;

@@ -1,0 +1,14 @@
+[Unit]
+Description=AST local HTTP and SOCKS proxy
+After=network-online.target
+[Service]
+User=ast-proxy
+ExecStart=/usr/local/bin/gost -C /etc/ast-proxy.yaml
+Restart=on-failure
+RestartSec=10
+NoNewPrivileges=yes
+ProtectHome=yes
+ProtectSystem=strict
+PrivateTmp=yes
+[Install]
+WantedBy=multi-user.target

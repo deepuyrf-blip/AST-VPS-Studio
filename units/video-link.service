@@ -1,0 +1,34 @@
+[Unit]
+Description=One-conversation video update MCP and OAuth
+Requires=video-link-tunnel.service
+After=video-link-tunnel.service
+PartOf=video-link-tunnel.service
+
+[Service]
+User=muse-link
+Group=muse-link
+UMask=0077
+WorkingDirectory=/opt/muse-link
+RuntimeDirectory=muse-link
+RuntimeDirectoryMode=0700
+ExecStart=/opt/muse-link/venv/bin/python -I -B /opt/muse-link/web.py
+Restart=always
+RestartSec=5s
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX AF_INET
+IPAddressDeny=any
+IPAddressAllow=localhost
+CapabilityBoundingSet=
+LimitNOFILE=512
+MemoryMax=320M
+TasksMax=64
+
+[Install]
+WantedBy=multi-user.target video-link-tunnel.service

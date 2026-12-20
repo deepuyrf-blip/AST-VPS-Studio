@@ -1,0 +1,13 @@
+services:
+  - name: local-http
+    addr: "127.0.0.1:8888"
+    handler:
+      type: http
+    listener:
+      type: tcp
+  - name: local-socks
+    addr: "127.0.0.1:1080"
+    handler:
+      type: socks5
+    listener:
+      type: tcp

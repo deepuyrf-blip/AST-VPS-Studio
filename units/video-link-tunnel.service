@@ -1,0 +1,36 @@
+[Unit]
+Description=Public HTTPS transport for the scoped video connector
+Wants=network-online.target
+After=network-online.target
+StartLimitIntervalSec=600
+StartLimitBurst=4
+
+[Service]
+Type=notify
+TimeoutStartSec=65
+DynamicUser=yes
+User=muse-front
+SupplementaryGroups=muse-link
+RuntimeDirectory=muse-front
+RuntimeDirectoryMode=0755
+WorkingDirectory=/opt/muse-link
+ExecStart=/usr/bin/python3 -I -B /opt/muse-link/tunnel.py
+Restart=on-failure
+RestartSec=25
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+InaccessiblePaths=/var/lib/muse-link
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+CapabilityBoundingSet=
+LimitNOFILE=1024
+MemoryMax=256M
+TasksMax=80
+
+[Install]
+WantedBy=multi-user.target

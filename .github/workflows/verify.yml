@@ -1,0 +1,17 @@
+name: Ubuntu installer
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  fresh:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install into an isolated Ubuntu 24.04 image
+        run: docker run --rm -e GITHUB_ACTIONS=true -v "$PWD:/kit:ro" -w /kit ubuntu:24.04 bash install.sh --ci
