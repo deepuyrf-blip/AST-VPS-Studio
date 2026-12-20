@@ -10,8 +10,8 @@ fi
 if [[ ${1:-} == --ci ]]; then
     [[ ${GITHUB_ACTIONS:-} == true && -f /.dockerenv ]] || exit 1
     unset GITHUB_ACTIONS
-else
-    [[ -d /run/systemd/system ]] || exit 1
+elif [[ ${1:-} != --sandbox ]]; then
+    [[ -d /run/systemd/system ]] || { echo 'No systemd. On Altare use: bash install.sh --sandbox'; exit 1; }
 fi
 if [[ ! -f /root/.ast-managed ]]; then
     for p in /root/tgbot.py /root/vpsops /root/ops-env /root/.config/opencode /etc/systemd/system/antigem-vnc.service /root/.config/ast-studio.json; do
@@ -23,7 +23,9 @@ fi
 [[ $(cat /root/.ast-managed) == "$PWD" ]] || { echo 'Use original checkout'; exit 1; }
 export DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=l
 apt-get update -qq
-apt-get install -y --no-install-recommends curl ca-certificates git rsync unzip python3-venv python3-pip ffmpeg fonts-noto-core fonts-liberation openbox x11vnc xvfb x11-utils x11-xserver-utils dbus-x11 websockify libasound2t64 systemd iproute2 procps openssh-client xauth
+manager=systemd
+if [[ ${1:-} == --sandbox ]]; then manager=supervisor; fi
+apt-get install -y --no-install-recommends curl ca-certificates git rsync unzip python3-venv python3-pip ffmpeg fonts-noto-core fonts-liberation openbox x11vnc xvfb x11-utils x11-xserver-utils dbus-x11 websockify libasound2t64 "$manager" iproute2 procps openssh-client xauth
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 if ! command -v google-chrome-stable >/dev/null; then
@@ -79,6 +81,12 @@ printf '%s\n' "$PWD" > /root/.ast-repo
 bash extras.sh provision
 if [[ ${1:-} == --ci ]]; then
     exec bash smoke.sh
+fi
+if [[ ${1:-} == --sandbox ]]; then
+    install -m600 sandbox/supervisord.conf /root/.config/ast-supervisord.conf
+    ast sandbox-start
+    ast voice || echo 'Voice model unavailable; retry with ast voice.'
+    exec ast doctor
 fi
 export XDG_RUNTIME_DIR=/run/user/0
 loginctl enable-linger root

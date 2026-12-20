@@ -18,6 +18,16 @@ apt-get update && apt-get install -y git gh && gh auth login --hostname github.c
 
 ## Install details
 
+### Altare Sandbox (tini)
+
+From the existing checkout run `git pull --ff-only && bash install.sh --sandbox`.
+This mode uses Supervisor for the desktop, Telegram bot, dashboard/tunnel,
+alerts, usage reporting and proxies. After an Altare restart, run
+`ast sandbox-start`; use `ast doctor` to see process status. No need to expose
+the local VNC/CDP ports in Altare Network. The systemd-specific health and
+cleanup jobs, automatic account switching, Muse public services and automated
+migration activation are not available in this mode. Run updates outside renders.
+
 Log in as root on the new VPS. Review `install.sh` before running it. This private repo needs GitHub login. With `gh` already authenticated:
 
 ```bash

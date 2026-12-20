@@ -3,6 +3,25 @@ set -euo pipefail
 export XDG_RUNTIME_DIR=/run/user/0
 repo=$(cat /root/.ast-repo)
 cd "$repo"
+if [[ -f /root/.config/ast-supervisord.conf ]]; then
+    config=/root/.config/ast-supervisord.conf
+    case "${1:-doctor}" in
+    sandbox-start|repair)
+        if ! supervisorctl -c "$config" pid >/dev/null 2>&1; then supervisord -c "$config"; fi
+        supervisorctl -c "$config" status || true
+        exit;;
+    doctor) exec supervisorctl -c "$config" status;;
+    update)
+        git pull --ff-only
+        bash install.sh --sandbox || exit $?
+        exec supervisorctl -c "$config" restart all;;
+    configure)
+        /root/ops-env/bin/python configure.py
+        python3 init_settings.py
+        exec supervisorctl -c "$config" restart bot;;
+    import) echo 'Automated import activation requires systemd.'; exit 1;;
+    esac
+fi
 case "${1:-doctor}" in
 import)
     exec bash migrate.sh "${2:-}";;
