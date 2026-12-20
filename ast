@@ -3,54 +3,19 @@ set -euo pipefail
 export XDG_RUNTIME_DIR=/run/user/0
 repo=$(cat /root/.ast-repo)
 cd "$repo"
-if [[ -f /root/.config/ast-supervisord.conf ]]; then
-    config=/root/.config/ast-supervisord.conf
-    case "${1:-doctor}" in
-    sandbox-start|repair)
-        if ! supervisorctl -c "$config" pid >/dev/null 2>&1; then supervisord -c "$config"; fi
-        supervisorctl -c "$config" status || true
-        exit;;
-    doctor) exec supervisorctl -c "$config" status;;
-    diagnose)
-        supervisorctl -c "$config" status || true
-        for app in chrome vnc usage; do
-            echo "$app:"
-            supervisorctl -c "$config" tail "$app" stderr | grep -Ei 'sandbox|namespace|operation not permitted|display unavailable|missing X server|permission denied|fatal|traceback|error:' | grep -viE 'https?://|token|password|cookie|@' | tail -4 || true
-        done
-        exit;;
-    update)
-        git pull --ff-only
-        bash install.sh --sandbox || exit $?
-        exec supervisorctl -c "$config" restart all;;
-    configure)
-        /root/ops-env/bin/python configure.py
-        python3 init_settings.py
-        bash sandbox/options.sh
-        supervisorctl -c "$config" reread
-        supervisorctl -c "$config" update
-        exec supervisorctl -c "$config" restart bot monitor vnc;;
-    esac
-fi
 case "${1:-doctor}" in
-import)
-    exec bash migrate.sh "${2:-}";;
+code)
+    [[ -t 1 ]] || { echo 'Use a private terminal'; exit 1; }
+    python3 pairing.py show;;
 doctor)
     fail=0
-    for s in antigem-bot antigem-vnc antigem-chrome vpsops-panel vpsops-monitor vpsops-tunnel vpsops-clean.timer; do
+    for s in antigem-bridge vps-proxy vpsops-local-vnc antigem-bot antigem-vnc antigem-chrome vpsops-panel vpsops-monitor vpsops-tunnel vpsops-clean.timer; do
         printf '%-30s' "$s"; systemctl is-active "$s" || fail=1
     done
     for s in video-alert oc-board.timer oc-quota.timer; do
         printf '%-30s' "$s"; systemctl --user is-active "$s" || fail=1
     done
-    for s in video-link muse-action vps-proxy; do
-        printf '%-30s' "$s"; systemctl is-active "$s" || echo "Check: journalctl -u $s"
-    done
-    if [[ -x /root/.antigem/agy_ide_bridge ]]; then
-        printf '%-30s' antigem-bridge;systemctl is-active antigem-bridge || fail=1
-    else
-        echo "AntiGem binaries not imported"
-    fi
-    for url in 18940/live 9222/json/version 19941/ready; do
+    for url in 1236/api/health 1237/ 18940/live 9222/json/version 19941/ready; do
         curl --retry 4 --retry-delay 2 --retry-all-errors --max-time 5 -fsS "http://127.0.0.1:$url" -o /dev/null || fail=1
     done
     [[ -s /root/.cache/ast-asr/faster-whisper-small/model.bin ]] || echo 'Voice model missing'
@@ -60,15 +25,14 @@ update)
     exec bash install.sh --update;;
 configure)
     /root/ops-env/bin/python configure.py
-    python3 init_settings.py
     systemctl restart antigem-bot vpsops-panel vpsops-monitor
     systemctl --user restart video-alert
     echo 'VNC password changes take effect on the next maintenance reboot.';;
 repair)
-    systemctl start antigem-bot vpsops-local-vnc vpsops-monitor vpsops-tunnel vpsops-panel
+    systemctl start antigem-bridge vps-proxy antigem-bot vpsops-local-vnc vpsops-monitor vpsops-tunnel vpsops-panel
     systemctl --user start video-alert oc-board.timer oc-quota.timer
     exec /usr/local/bin/ast doctor;;
 voice)
     /root/ops-env/bin/python -c "from huggingface_hub import snapshot_download; snapshot_download('Systran/faster-whisper-small',local_dir='/root/.cache/ast-asr/faster-whisper-small',allow_patterns=['*.json','model.bin','vocabulary.*'])";;
-*) echo 'ast doctor | configure | update | repair | voice | import';exit 2;;
+*) echo 'ast doctor | configure | update | repair | voice | code';exit 2;;
 esac

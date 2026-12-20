@@ -85,12 +85,6 @@ def handle(upd):
     if "callback_query" in upd:
         cq = upd["callback_query"]; chat = cq["message"]["chat"]["id"]; data = cq.get("data","")
         if chat not in BOT_USERS or cq.get("from", {}).get("id") != chat: return
-        if data.startswith("mvc|"):
-            import tgaction
-            try:result=tgaction.decide(cq)
-            except Exception:result="Denied or expired."
-            call("answerCallbackQuery",callback_query_id=cq["id"],text=result)
-            return
         if data.startswith("pick|"):
             import tgchoices
             try:
@@ -125,10 +119,6 @@ def handle(upd):
         cmd,sep,rest=text.partition(' ')
         text=cmd.split('@',1)[0]+sep+rest
         msg=dict(msg,text=text)
-    if text.lower().startswith('/muse'):
-        import tgmuse
-        tgmuse.handle(globals(),msg)
-        return
     if msg.get('voice'):
         from vpsops.mobile import listen
         threading.Thread(target=listen,args=(globals(),chat,msg['voice']),daemon=True).start()
@@ -158,7 +148,7 @@ def handle(upd):
         send_text(chat, "<b>AntiGem AI chat</b>\nText ya voice note (2 min tak) bhejo, AI text mein jawab dega.\n"
                         "/panel - HTTPS, noVNC, GPU, render aur backup\n"
                         "/new - nayi chat\n/chat - AI chat\n"
-                        "/admin - VPS health aur repair\n/muse - Muse connector\n"
+                        "/admin - VPS health aur repair\n"
                         "/limit - OpenAI usage aur reset time\n"
                         "/file - browse + download + delete\n"
                         "/send &lt;path&gt; - send a file\n"
@@ -170,7 +160,7 @@ def handle(upd):
             commands = [dict(command=c, description=d) for c,d in (
                 ("panel","Private dashboard, noVNC, GPU aur render"),
                 ("chat","AI chat"), ("new","Nayi chat"),
-                ("admin","VPS health aur repair"),("muse","Muse connector"),
+                ("admin","VPS health aur repair"),
                 ("limit","OpenAI usage aur reset time"), ("help","Bot commands"),
                 ("file","Browse files"), ("outbox","Outbox files"),
                 ("send","Send file by path"), ("del","Delete file by path"))]
@@ -224,8 +214,6 @@ def outbox_watcher():
 
 def main():
     print("bot up", flush=True)
-    import tgaction
-    tgaction.start(globals())
     threading.Thread(target=outbox_watcher, daemon=True).start()
     offset = 0
     while True:

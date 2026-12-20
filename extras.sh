@@ -2,15 +2,9 @@
 set -euo pipefail
 cd "$(dirname "$(realpath "$0")")"
 if [[ $1 == provision ]]; then
-    for user in muse-link muse-action ast-proxy; do
+    for user in ast-proxy; do
         id "$user" >/dev/null 2>&1 || useradd -r -U -M -s /usr/sbin/nologin "$user"
     done
-    install -d -m750 -g muse-link /opt/muse-link /var/lib/muse-link /var/lib/muse-link/{feed,grants}
-    install -m640 -g muse-link muse/*.py /opt/muse-link/
-    python3 -m venv --copies /opt/muse-link/venv
-    /opt/muse-link/venv/bin/python -m pip install -q 'mcp==1.30.0'
-    install -d -m700 /root/.local/state/video-muse /root/.local/state/video-muse/{actions,tickets} /root/.antigem/memory
-    python3 init_settings.py
     if [[ ! -x /usr/local/bin/gost ]]; then
         tmp=$(mktemp -d)
         trap 'rm -rf "$tmp"' EXIT
@@ -22,8 +16,5 @@ if [[ $1 == provision ]]; then
     install -m644 gost.yaml /etc/ast-proxy.yaml
 elif [[ $1 == activate ]]; then
     systemctl enable --now vps-proxy.service
-    systemctl enable --now --no-block video-link-tunnel.service video-link.service muse-action-front.service muse-action.service
-    if [[ -x /root/.antigem/agy_ide_bridge && -x /root/.local/bin/agy ]]; then
-        systemctl enable --now antigem-bridge.service
-    fi
+    systemctl enable --now antigem-bridge.service
 fi

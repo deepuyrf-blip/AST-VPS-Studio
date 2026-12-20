@@ -6,13 +6,6 @@ on:
 permissions:
   contents: read
 jobs:
-  desktop:
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - run: docker run --rm -v "$PWD:/kit:ro" -w /kit ubuntu:24.04 bash sandbox/test-desktop.sh
   fresh:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -20,5 +13,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Download private VM runtime
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download runtime-amd64-v1 --dir "$RUNNER_TEMP/runtime"
       - name: Install into an isolated Ubuntu 24.04 image
-        run: docker run --rm -e GITHUB_ACTIONS=true -v "$PWD:/kit:ro" -w /kit ubuntu:24.04 bash install.sh --ci
+        run: docker run --rm -v "$RUNNER_TEMP/runtime:/runtime:ro" -e GITHUB_ACTIONS=true -v "$PWD:/kit:ro" -w /kit ubuntu:24.04 bash install.sh --ci

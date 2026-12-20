@@ -1,11 +1,11 @@
 #!/usr/bin/python3
-import json,os,time,sys,re,grp
+import json,os,time,sys,re
 from pathlib import Path
 os.umask(0o077)
 stage,*args=sys.argv[1:]
 if stage not in ('coding','coded','preview','approval','approved','rendering','checking','delivered','blocked','paused','stopped'):
     sys.exit('Invalid stage')
-p=Path('/root/.local/state/video-muse/handoff.json')
+p=Path('/root/.local/state/ast-video/handoff.json')
 p.parent.mkdir(parents=True,exist_ok=True)
 row={'stage':stage,'time':int(time.time())}
 old=json.loads(p.read_text()).get('events',[]) if p.exists() else []
@@ -20,13 +20,3 @@ tmp=p.with_suffix('.new')
 events=(old+[row])[-100:]
 tmp.write_text(json.dumps({'events':events}))
 tmp.replace(p)
-feed=Path('/var/lib/muse-link/feed/view.json')
-if feed.parent.is_dir():
-    data=json.loads(feed.read_text())
-    data.update(published=row['time'],active=stage not in ('delivered','stopped'),status={'last_recorded':[stage]})
-    data['history']['recent_stage_log']=[time.strftime('%F %T UTC ',time.gmtime(x['time']))+x['stage'] for x in events[-10:]]
-    tmp=feed.with_suffix('.new')
-    tmp.write_text(json.dumps(data))
-    os.chown(tmp,0,grp.getgrnam('muse-link').gr_gid)
-    tmp.chmod(0o640)
-    tmp.replace(feed)
