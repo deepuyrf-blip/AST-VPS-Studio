@@ -121,6 +121,10 @@ def handle(upd):
     if chat not in BOT_USERS or msg.get("from", {}).get("id") != chat:
         send_text(chat, "Ye bot private hai."); return
     text = (msg.get("text") or "").strip()
+    if text.startswith('/'):
+        cmd,sep,rest=text.partition(' ')
+        text=cmd.split('@',1)[0]+sep+rest
+        msg=dict(msg,text=text)
     if text.lower().startswith('/muse'):
         import tgmuse
         tgmuse.handle(globals(),msg)
@@ -133,15 +137,15 @@ def handle(upd):
         from vpsops.mobile import panel
         panel(globals(),chat)
         return
-    if text.lower() in ('/new','/new@antigemrobot') or text.lower().startswith('/chat '):
+    if text.lower()=='/new' or text.lower().startswith('/chat '):
         import tgchat
         tgchat.enqueue(globals(),chat,text[6:].strip() if text.lower().startswith('/chat ') else text)
-    elif text.lower() in ("/chat","/chat@antigemrobot"):
+    elif text.lower()=="/chat":
         send_text(chat,"AI chat ON hai. Seedha message likho. Nayi chat ke liye /new.")
-    elif text.lower() in ("/admin","/admin@antigemrobot"):
+    elif text.lower()=="/admin":
         import tgadmin
         threading.Thread(target=tgadmin.panel,args=(globals(),chat),daemon=True).start()
-    elif text.lower() in ("/limit", "/limit@antigemrobot"):
+    elif text.lower()=="/limit":
         try:
             with open("/root/.cache/oc-limit.txt") as report:
                 if time.time()-os.fstat(report.fileno()).st_mtime > 180:
@@ -230,7 +234,7 @@ def main():
             for upd in r.get("result", []):
                 offset = upd["update_id"] + 1
                 try: handle(upd)
-                except Exception as e: print("handle err", e, flush=True)
+                except Exception as e: print("handle err", type(e).__name__, flush=True)
         except Exception as e:
             print("poll err", type(e).__name__, flush=True); time.sleep(5)
 

@@ -26,7 +26,4 @@ elif [[ $1 == activate ]]; then
     if [[ -x /root/.antigem/agy_ide_bridge && -x /root/.local/bin/agy ]]; then
         systemctl enable --now antigem-bridge.service
     fi
-    if [[ -s /root/.config/ast-hf.json ]]; then
-        systemctl enable --now ast-hf.timer
-    fi
 fi

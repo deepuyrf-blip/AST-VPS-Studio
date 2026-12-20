@@ -14,7 +14,7 @@ GRANTS = Path("/var/lib/muse-link/grants")
 PENDING = Path("/run/muse-link")
 HOST = Path("/run/muse-front/host")
 FEED = Path("/var/lib/muse-link/feed/view.json")
-COMMAND = re.compile(r"^/muse(?:@antigemrobot)?(?:\s+(url|status|local|history|memory|help|check|revoke|approve\s+[a-f0-9]{12}))?$", re.I)
+COMMAND = re.compile(r"^/muse(?:\s+(url|status|local|history|memory|help|check|revoke|approve\s+[a-f0-9]{12}))?$", re.I)
 HELP = ("/muse — Muse app ke liye link\n"
         "/muse control — browser, video code aur drafts\n"
         "/muse access — control status\n"
@@ -117,11 +117,11 @@ def approve(slot, code):
 def reply(slot, text):
     if slot not in ("one", "two"):
         raise ValueError("Unknown chat")
-    action_cmd = re.fullmatch(r"/muse(?:@antigemrobot)?\s+(control|off|access|enable\s+[a-f0-9]{12})",text,re.I)
+    action_cmd = re.fullmatch(r"/muse\s+(control|off|access|enable\s+[a-f0-9]{12})",text,re.I)
     if action_cmd:
         import tgaction
         return tgaction.command(slot,action_cmd.group(1).lower())
-    if re.fullmatch(r"/muse(?:@antigemrobot)?\s+key", text, re.I):
+    if re.fullmatch(r"/muse\s+key", text, re.I):
         return key_help()
     match = COMMAND.fullmatch(text)
     if not match:

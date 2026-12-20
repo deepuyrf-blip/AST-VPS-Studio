@@ -49,7 +49,9 @@ If the old server is lost, `ast import local` needs this layout from your own ba
 
 Without these files the repo alone cannot recover previous projects, memories or the vendor binaries. The earlier local studio snapshot is not a complete copy of this tree. Keep an independent backup. No vendor binaries, chat databases, account sessions or personal projects are committed. The local AntiGem bridge listens on 1236 and launches the hub on 1237 after import. Use the AntiGem app's SSH connection for remote access. Muse CLI may need new authentication. Muse video status and Telegram-approved actions use their own connectors (`/muse` and `/muse control`); they share only the new stage feed and authorized actions. The first two configured Telegram IDs receive slots.
 
-HTTP and SOCKS proxies are loopback-only on 8888 and 1080; reach them via SSH forwarding. The optional `ast hf` publishes aggregate health to a private `ast-studio-status` dataset after HF login. It never executes remote shell commands or uploads project files. This differs from the old HF command relay. Blender rendering still requires an authorized external Colab runtime.
+HTTP and SOCKS proxies are loopback-only on 8888 and 1080; reach them via SSH forwarding. No HF relay, uploads or automatic backup. Whisper downloads model files. Blender rendering still requires an authorized external Colab runtime.
+
+`ast-python` runs the isolated Studio Python. OpenCode uses the pinned Google Colab MCP in Python 3.13. `oc-saver on|off|status` controls output and compaction defaults without changing model reasoning. `colab-keepalive` follows passive alerts; it cannot keep a runtime allocated or confirm prompts. `muse-handoff` accepts stage commands and rendering flags for the server-wide feed. It has no pinned conversation or automatic chat history export; `linked` returns false. Use `ast-stage` directly for server updates.
 
 This installer runs privileged services and downloads upstream packages; restrict access to the server. The Telegram bot is an admin interface. Only add completely trusted users. Dependencies and third-party API compatibility can change. See included vendor licenses.
 

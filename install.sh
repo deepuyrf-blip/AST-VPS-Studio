@@ -45,12 +45,27 @@ install -d -m700 /root/.local/state/vpsops
 python3 -m venv /root/ops-env
 py=/root/ops-env/bin/python
 "$py" -m pip install -q -r requirements.txt
+"$py" -m pip install -q uv
+studio=/root/.local/share/ast-studio/6.1
+python3 -m venv "$studio/.venv"
+"$studio/.venv/bin/python" -m pip install -q pillow requests imageio-ffmpeg patool ffmpeg-binaries
+uv=/root/ops-env/bin/uv
+"$uv" python install 3.13
+"$uv" venv --allow-existing --python 3.13 /root/colab-env
+"$uv" pip install --python /root/colab-env/bin/python 'git+https://github.com/googlecolab/colab-mcp@b9ab3899e0f1fa493390b1fd6d54aa2e464ecdf1'
+ln -sf /root/colab-env/bin/colab-mcp /usr/local/bin/colab-mcp
 if [[ ${1:-} == --ci ]]; then
     echo '{"owner":1,"trusted":[],"telegram":"offline-test","labels":[]}' >/root/.config/ast-studio.json
 else
     [[ -e /root/.config/ast-studio.json ]] || "$py" configure.py
 fi
-rsync -a --no-perms --no-owner --no-group --omit-dir-times --exclude='__pycache__' --exclude='.git' --exclude='*.pyc' payload/ /root/
+rsync -a --no-perms --no-owner --no-group --omit-dir-times --exclude='/.config/opencode/opencode.json' --exclude='__pycache__' --exclude='.git' --exclude='*.pyc' payload/ /root/
+for helper in ast-python oc-saver muse-handoff colab-keepalive; do
+    install -m700 "helpers/$helper" "/root/.local/bin/$helper"
+    ln -sf "/root/.local/bin/$helper" "/usr/local/bin/$helper"
+done
+ln -sf /usr/local/bin/colab-keepalive /root/colab-keepalive
+oc-saver init
 rsync -a units/ /etc/systemd/system/
 ln -sf /usr/bin/ffmpeg /root/.local/bin/ffmpeg
 ln -sf /usr/bin/ffprobe /root/.local/bin/ffprobe

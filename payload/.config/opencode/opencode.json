@@ -1,5 +1,6 @@
 {
   "$schema": "https://opencode.ai/config.json",
+  "mcp": {"colab-mcp":{"type":"local","enabled":true,"command":["/usr/local/bin/colab-mcp"]}},
   "tool_output": {"max_lines": 250, "max_bytes": 12000},
   "compaction": {"auto": true, "keep": {"tokens": 12000}}
 }

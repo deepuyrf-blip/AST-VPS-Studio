@@ -1,0 +1,23 @@
+#!/usr/bin/python3
+import json,sys,os,tempfile
+from pathlib import Path
+cfg=Path.home()/'.config/opencode/opencode.json'
+mode=sys.argv[1] if len(sys.argv)==2 else ''
+if mode not in ('init','on','off','status'):sys.exit('oc-saver on|off|status')
+if mode=='init':
+    default=json.loads(Path('payload/.config/opencode/opencode.json').read_text())
+    data=json.loads(cfg.read_text()) if cfg.exists() else default
+    data.setdefault('mcp',{}).setdefault('colab-mcp',default['mcp']['colab-mcp'])
+else:
+    data=json.loads(cfg.read_text())
+    if mode=='status':
+        print(data.get('tool_output','default'),data.get('compaction','default'))
+        sys.exit()
+    for key,field,value in [('tool_output','max_lines',250),('tool_output','max_bytes',12000),('compaction','keep',{'tokens':12000})]:
+        if mode=='on':data.setdefault(key,{}).setdefault(field,value)
+        elif data.get(key,{}).get(field)==value:
+            del data[key][field]
+            if not data[key]:del data[key]
+with tempfile.NamedTemporaryFile('w',dir=cfg.parent,delete=False) as f:
+    json.dump(data,f,indent=2)
+os.replace(f.name,cfg)

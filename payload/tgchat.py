@@ -27,7 +27,7 @@ def ask(path,text):
 
 def respond(bot,chat,text):
     path=ROOT/str(chat)
-    if text.lower() in ('/new','/new@antigemrobot'):
+    if text.lower()=='/new':
         path.unlink(missing_ok=True)
         bot['send_text'](chat,'Nayi chat shuru. Ab apna message likho.')
         return

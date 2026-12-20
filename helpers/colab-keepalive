@@ -1,0 +1,5 @@
+#!/bin/bash
+set -eu
+echo 'Passive monitor only. Complete verification in Chrome yourself.'
+systemctl --user is-active --quiet video-alert.service || systemctl --user start video-alert.service
+exec journalctl --user -fu video-alert.service

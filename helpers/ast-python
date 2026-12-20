@@ -1,0 +1,4 @@
+#!/bin/sh
+export VIRTUAL_ENV=/root/.local/share/ast-studio/6.1/.venv
+export PATH="$VIRTUAL_ENV/bin:$PATH"
+exec "$VIRTUAL_ENV/bin/python" -B "$@"
