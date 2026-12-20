@@ -4,4 +4,4 @@ umask 077
 pass=/root/.local/state/ast-vnc.rfb
 tg=/usr/bin/tigervncpasswd
 "$tg" -f </root/.local/state/colab-vnc.pass >"$pass"
-exec /usr/bin/x0tigervncserver -display :1 -localhost yes -rfbport 5900 -SecurityTypes VncAuth -PasswordFile "$pass" -AlwaysShared
+exec /usr/bin/X0tigervnc -display :1 -localhost -rfbport 5900 -SecurityTypes VncAuth -PasswordFile "$pass" -AlwaysShared

@@ -1,7 +1,15 @@
 #!/bin/bash
 set -eu
 cfg=/root/.config/ast-supervisord.conf
-[[ $EUID == 0 && -f $cfg ]] || exit 1
+[[ $EUID == 0 && -f $cfg ]] || { echo 'Run on Altare as root.'; exit 1; }
+cd "$(dirname "$0")"
+install -m755 chrome /usr/local/bin/ast-chrome
+install -m700 vnc /usr/local/bin/ast-vnc
+if runuser -u ast-browser -- unshare --user --map-root-user true; then
+    echo 'User namespace probe OK'
+else
+    echo 'Namespace probe failed; Chrome may be blocked by host policy.'
+fi
 ctl() { supervisorctl -c "$cfg" "$@"; }
 helper=/opt/google/chrome/chrome-sandbox
 manifest=/var/lib/dpkg/info/google-chrome-stable.md5sums
@@ -21,7 +29,8 @@ fi
 for app in chrome vnc; do
     state=$(ctl status "$app" | awk '{print $2}')
     case "$state" in
-        FATAL|STOPPED|EXITED|BACKOFF) ctl start "$app" || true;;
+        FATAL|STOPPED|EXITED) ctl start "$app" || true;;
+        BACKOFF) ctl stop "$app" || true; ctl start "$app" || true;;
     esac
 done
 /root/ops-env/bin/python - <<'PY'
@@ -42,5 +51,5 @@ for port in (5900,9222):
 PY
 for app in chrome vnc; do
     ctl status "$app" || true
-    ctl tail "$app" stderr | grep -viE 'https?://|password|token|cookie|@|bearer' | tail -8 || true
+    ctl tail "$app" stderr | grep -viE 'https?://|password|token|cookie|@|bearer' | tail -4 || true
 done
