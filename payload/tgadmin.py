@@ -50,8 +50,10 @@ def check(k):
                 with socket.create_connection(('127.0.0.1',port),timeout=2):pass
             detail='Local only'
         if k=='web':http(8090,'/')
-        if k=='limits' and time.time()-os.stat('/root/.cache/oc-limit.txt').st_mtime>180:
-            return False,'data stale'
+        if k=='limits':
+            try: age=time.time()-os.stat('/root/.cache/oc-limit.txt').st_mtime
+            except FileNotFoundError:return False,'report missing · refresh pending'
+            if age>180:return False,'report stale'
         if k in ('switch','limits'):
             if ctl(u.replace('.timer','.service'),'is-failed').returncode==0:return False,'last job failed'
         if k in ('disk','ram'):

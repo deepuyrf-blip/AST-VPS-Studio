@@ -17,4 +17,10 @@ Interrupted install: `sudo -H bash /root/AST-VPS-Studio/install.sh`. Run `sudo -
 
 Includes the Telegram chat, transcription, approvals, alerts, outbox, local HTTP/SOCKS proxies, Chrome/CDP, VNC, noVNC, temporary HTTPS panel, usage reports, Colab MCP, AST skills, render progress and temporary cleanup. GPU rendering requires authorized external runtimes. The nine global notes are a sanitized snapshot; no continuous sync, project history, old logins, personal IDs, automatic backups or HF uploads. Keep this repository private. Vendor software is for the owner's authorized machines only.
 
+### VPS Guard
+
+Installation enables both timers at boot. The minute job samples CPU, sends a Telegram alert when usage reaches 60%, and sends recovery below 55%. It also checks for known suspicious artifacts. `/panel` shows the latest CPU and audit results. The hourly report covers SSH login counts, listening ports, access and startup file changes, known indicators and service health. Run `sudo -H ast guard` for an immediate report. Wildcard binds are reported separately from firewall reachability. These checks are targeted monitoring; they do not certify that a host is malware-free.
+
+Recovery starts known inactive support services and retries failed or stale usage jobs. It does not restart active IDE/bridge or Chrome sessions, replay Colab jobs, or automatically kill processes or quarantine files. For a host with a confirmed root compromise, rebuild on a fresh VM and rotate credentials from a clean device. Never migrate old binaries, cron files, loader settings, or quarantined payloads from that host.
+
 Target fresh installs only. Existing machines are not uninstalled by changing this repository. `bash install.sh --check` runs offline checks with Python 3.12 and the test dependencies. The Ubuntu container CI tests the runtime and components; it does not boot an Oracle or AWS VM or pair a phone.

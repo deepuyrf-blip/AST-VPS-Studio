@@ -10,7 +10,7 @@
 <section><h2>Storage</h2><p id="clean"></p><p id="backup"></p>
 <div hidden id="setup"><button data-job="clean">Safe cleanup</button>
 </div></section>
-<section><h2>VPS health</h2><div id="checks"></div></section>
+<section><h2>VPS health</h2><div id="cpu" class="row">CPU: waiting for sample</div><div id="guard" class="row">Guard: waiting for hourly audit</div><div id="checks"></div></section>
 <section><h2>OpenAI usage</h2><pre id="usage"></pre></section></div></main>
 <script>
 const $=id=>document.getElementById(id),stamp=t=>new Date(t*1000).toLocaleString('en-IN',{timeZone:'Asia/Kolkata'})+' IST';
@@ -23,6 +23,10 @@ async function refresh(){try{
  $('backup').textContent=b.saved?`Local snapshot · ${stamp(b.saved)} · ${b.files} files · ${(b.bytes/1048576).toFixed(1)} MB`:'No local snapshot';
  $('clean').textContent=c.time?`Cleanup: ${c.reason} · ${c.count} removed · ${stamp(c.time)}`:'Cleanup pending';
  $('checks').replaceChildren();for(const [name,[ok,detail]] of Object.entries(l.checks||{})){const row=add($('checks'),'div',name,'row');add(row,'span',(ok?'OK':'ERROR')+' '+detail,ok?'ok':'bad')}
+ const cpu=l.cpu||{},guard=l.guard||{},freshCpu=Date.now()/1000-cpu.time<150;
+ $('cpu').textContent=freshCpu?`CPU ${cpu.percent}% · steal ${cpu.steal}% · alert at 60%`:'CPU: sample unavailable';
+ $('cpu').className='row '+(freshCpu&&cpu.percent>=60?'bad':'');
+ $('guard').textContent=guard.time?`Guard: ${stamp(guard.time)} · ${guard.findings} security indicators · ${guard.issues} service issues · ${guard.failed} failed units · ${guard.changes} changed files · Telegram ${guard.notified?'sent':'pending'}`:'Guard: waiting for hourly audit';
  $('gpus').replaceChildren();(l.gpu||[]).forEach((g,i)=>add($('gpus'),'p',`Tab ${i+1} · ${g.type} ${g.model||''} ${g.running?'· Running':''} ${g.ram?'· RAM '+g.ram:''}`));
  if(!l.gpu?.length)add($('gpus'),'p',l.gpu?'No open Colab tabs':'CDP unavailable');
  $('cards').replaceChildren();add($('cards'),'small','Workflow: '+(l.render?.stage||'Unknown')+' · Saved frames and render logs are tracked separately.');

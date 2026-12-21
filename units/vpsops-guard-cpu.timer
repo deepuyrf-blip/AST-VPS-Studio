@@ -1,0 +1,10 @@
+[Unit]
+Description=Sample VPS CPU every minute
+
+[Timer]
+OnCalendar=minutely
+AccuracySec=2s
+Unit=vpsops-guard@cpu.service
+
+[Install]
+WantedBy=timers.target

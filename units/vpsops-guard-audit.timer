@@ -1,0 +1,11 @@
+[Unit]
+Description=Hourly VPS security audit and Telegram report
+
+[Timer]
+OnCalendar=hourly
+Persistent=true
+AccuracySec=10s
+Unit=vpsops-guard@audit.service
+
+[Install]
+WantedBy=timers.target

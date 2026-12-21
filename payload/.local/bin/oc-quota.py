@@ -1,11 +1,19 @@
-import json, subprocess, sys, math, time
+import json, subprocess, sys, math, time, os
 import requests
 
 cli = "/root/.opencode/bin/opencode"
 allowed = set(json.load(open("/root/.config/ast-studio.json")).get("labels",[]))
 
 def accounts():
-    data = subprocess.check_output([cli,"api","get","/api/credential"],timeout=15)
+    env = dict(os.environ, OPENCODE_DISABLE_AUTOUPDATE="1")
+    for key in ("MANAGERPID", "INVOCATION_ID", "JOURNAL_STREAM"):
+        env.pop(key, None)
+    # Background children can inherit stdout without keeping the CLI alive.
+    with os.fdopen(os.memfd_create("oc-report"), "w+b") as output:
+        subprocess.run([cli,"api","get","/api/credential"], timeout=35, check=True,
+                       env=env, stdin=subprocess.DEVNULL, stdout=output, stderr=subprocess.DEVNULL)
+        output.seek(0)
+        data = output.read()
     return [x for x in json.loads(data)["data"] if x["integrationID"]=="openai"]
 
 def usage(x, windows=None):

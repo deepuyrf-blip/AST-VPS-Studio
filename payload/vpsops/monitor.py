@@ -204,13 +204,18 @@ def tick(bot):
         if not ok and prev==1:queue.append(['🔴 '+k+' · '+(detail or 'Health check failed')+'\n/admin · /panel',list(bot['BOT_USERS'])])
         if ok and prev>=2:queue.append(['🟢 '+k+' recovered.',list(bot['BOT_USERS'])])
         faults[k]=0 if ok else prev+1
-    save(STATE/'live.json',dict(ts=time.time(),checks=rows,gpu=tabs,render=renders))
+    save(STATE/'live.json',dict(ts=time.time(),checks=rows,gpu=tabs,render=renders,
+                               cpu=load(STATE/'cpu.json',{}),guard=load(STATE/'guard.json',{})))
     # Only re-start known inactive support services. Never restart a live UI/browser or run notebook cells.
-    for k,u in [('Telegram bot','antigem-bot'),('Control panel','vpsops-panel'),('HTTPS tunnel','vpsops-tunnel'),('Approval / CAPTCHA','video-alert.service'),('Usage dashboard','oc-board.timer'),('Quota monitor','oc-quota.timer')]:
+    for k,u in [('Telegram bot','antigem-bot'),('Bridge','antigem-bridge'),('Control panel','vpsops-panel'),('HTTPS tunnel','vpsops-tunnel'),('Approval / CAPTCHA','video-alert.service'),('Usage dashboard','oc-board.timer'),('Quota monitor','oc-quota.timer')]:
         if faults.get(k,0) not in (2,6,15):continue
         if k=='Bridge' and 'API 200' in rows[k][1]:continue
         if tgadmin.ctl(u,'is-active').stdout.strip() in ('inactive','failed'):
-            tgadmin.ctl(u,'start',timeout=15)
+            tgadmin.ctl(u,'start','--no-block',timeout=15)
+        if k in ('Usage dashboard','Quota monitor'):
+            job=u.replace('.timer','.service')
+            if tgadmin.ctl(job,'is-active').stdout.strip() in ('inactive','failed'):
+                tgadmin.ctl(job,'start','--no-block',timeout=15)
     if queue:
         queue[0][1]=notify(bot,*queue[0])
         if not queue[0][1]:queue.pop(0)

@@ -1,0 +1,12 @@
+[Unit]
+Description=VPS Guard (%i)
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/root
+ExecStart=/root/ops-env/bin/python -m vpsops.guard %i
+Environment=XDG_RUNTIME_DIR=/run/user/0
+NoNewPrivileges=yes
+UMask=0077
+TimeoutStartSec=120

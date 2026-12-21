@@ -96,6 +96,8 @@ if [[ ${1:-} == --update ]]; then
     systemctl restart antigem-bot vpsops-panel vpsops-monitor
     systemctl --user restart video-alert
 fi
+systemctl enable --now vpsops-guard-cpu.timer vpsops-guard-audit.timer
+systemctl start --no-block vpsops-guard@cpu.service vpsops-guard@audit.service
 if [[ ! -f /root/.cache/ast-asr/faster-whisper-small/model.bin ]]; then
     /usr/local/bin/ast voice || echo 'Voice model unavailable. Run ast voice to retry.'
 fi
